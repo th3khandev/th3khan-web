@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { HTML_LANG, type Locale } from '../consts.js'
+import { route } from '../i18n/routes.js'
+import { slugFromId } from '../lib/content.js'
+
+interface Props {
+  post: CollectionEntry<'blog'>
+  locale: Locale
+  /** Reading time in minutes, already computed by the page. */
+  readingTime?: number
+}
+
+const { post, locale, readingTime } = Astro.props
+const { data } = post
+const href = `${route('writing', locale)}${slugFromId(post.id)}/`
+
+const dateLabel = data.pubDate.toLocaleDateString(HTML_LANG[locale], {
+  day: '2-digit',
+  month: 'short',
+})
+---
+
+<a
+  href={href}
+  class="group grid grid-cols-[4.5rem_1fr] items-baseline gap-x-5 gap-y-1 border-b border-line py-5 sm:grid-cols-[4.5rem_1fr_auto]"
+>
+  <time
+    datetime={data.pubDate.toISOString()}
+    class="font-mono text-[11px] uppercase text-muted"
+  >
+    {dateLabel}
+  </time>
+
+  <div class="col-start-2 flex flex-col gap-1.5">
+    <h3
+      class="text-base font-medium tracking-tight text-balance transition-colors group-hover:text-accent-ink sm:text-lg"
+    >
+      {data.title}
+    </h3>
+    <p class="text-sm leading-relaxed text-ink-2">{data.description}</p>
+  </div>
+
+  {
+    readingTime && (
+      <span class="col-start-2 font-mono text-[11px] text-muted sm:col-start-3 sm:text-right">
+        {readingTime} min
+      </span>
+    )
+  }
+</a>

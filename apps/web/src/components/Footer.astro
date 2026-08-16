@@ -1,0 +1,85 @@
+---
+import { AUTHOR, DEFAULT_LOCALE, type Locale } from '../consts.js'
+import { type RouteKey, route } from '../i18n/routes.js'
+import { useTranslations } from '../i18n/ui.js'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = useTranslations(locale)
+
+const links: { key: RouteKey; label: string }[] = [
+  { key: 'work', label: t('nav.work') },
+  { key: 'writing', label: t('nav.writing') },
+  { key: 'profile', label: t('nav.profile') },
+  { key: 'contact', label: t('nav.contact') },
+]
+
+const rss = locale === DEFAULT_LOCALE ? '/rss.xml' : `/${locale}/rss.xml`
+
+// Only three networks, and all three are kept alive. An abandoned profile
+// linked from the site costs more than it adds.
+const social = [
+  { label: 'GitHub', href: AUTHOR.github },
+  { label: 'LinkedIn', href: AUTHOR.linkedin },
+  { label: t('footer.feed'), href: rss },
+]
+---
+
+<footer class="mt-24 border-t border-line">
+  <div class="mx-auto max-w-6xl px-6 py-12">
+    <div class="flex flex-col gap-10 sm:flex-row sm:justify-between">
+      <div class="flex flex-col gap-3">
+        <a
+          href={route('home', locale)}
+          class="flex items-center gap-2.5 transition-opacity hover:opacity-80"
+        >
+          <img src="/logo.png" alt="" width="24" height="24" class="size-6 rounded-full" />
+          <span class="text-sm font-semibold tracking-tight">{AUTHOR.handle}</span>
+        </a>
+        <p class="font-mono text-xs tracking-wide text-muted">
+          {AUTHOR.location} · {AUTHOR.timezone}
+        </p>
+        <a
+          href={`mailto:${AUTHOR.email}`}
+          class="font-mono text-xs text-ink-2 underline underline-offset-4 transition-colors hover:text-accent-ink"
+        >
+          {AUTHOR.email}
+        </a>
+      </div>
+
+      <div class="flex gap-12">
+        <nav class="flex flex-col gap-2 text-sm" aria-label={t('nav.menu')}>
+          {
+            links.map(({ key, label }) => (
+              <a
+                href={route(key, locale)}
+                class="text-ink-2 transition-colors hover:text-ink"
+              >
+                {label}
+              </a>
+            ))
+          }
+        </nav>
+        <div class="flex flex-col gap-2 text-sm">
+          {
+            social.map(({ label, href }) => (
+              <a href={href} class="text-ink-2 transition-colors hover:text-ink">
+                {label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="mt-12 flex flex-col gap-2 border-t border-line pt-6 font-mono text-xs text-muted sm:flex-row sm:justify-between"
+    >
+      <p>© {new Date().getFullYear()} {AUTHOR.fullName}. {t('footer.rights')}</p>
+      <p>{t('footer.built')}</p>
+    </div>
+  </div>
+</footer>

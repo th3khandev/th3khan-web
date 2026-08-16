@@ -1,0 +1,35 @@
+---
+import type { Stat } from '../data/home.js'
+
+interface Props {
+  stats: Stat[]
+}
+
+const { stats } = Astro.props
+---
+
+<!--
+  1px grid: the separator is the background showing through the gap.
+  No shadows, no cards — that is the system.
+-->
+<dl
+  class="grid grid-cols-2 gap-px border-y border-line bg-line sm:grid-cols-4 sm:border-x-0"
+>
+  {
+    stats.map((stat) => (
+      <div class="flex flex-col gap-1.5 bg-ground px-5 py-6">
+        <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+          {stat.label}
+        </dt>
+        <dd
+          class:list={[
+            'font-mono text-2xl tracking-tight sm:text-[27px]',
+            stat.highlight ? 'text-accent-ink' : 'text-ink',
+          ]}
+        >
+          {stat.value}
+        </dd>
+      </div>
+    ))
+  }
+</dl>

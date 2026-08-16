@@ -1,0 +1,9 @@
+---
+import HomePage from '../components/HomePage.astro'
+import { HOME } from '../data/home.js'
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout alternatePath="/en/" description={HOME.es.subhead}>
+  <HomePage locale="es" />
+</BaseLayout>

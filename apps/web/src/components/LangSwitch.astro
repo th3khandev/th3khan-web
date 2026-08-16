@@ -1,0 +1,47 @@
+---
+import { LOCALES, type Locale } from '../consts.js'
+import { translatedRoute } from '../i18n/routes.js'
+import { useTranslations } from '../i18n/ui.js'
+
+interface Props {
+  locale: Locale
+  /** Equivalent path in the other locale when the page knows it. */
+  alternatePath?: string
+}
+
+const { locale, alternatePath } = Astro.props
+const t = useTranslations(locale)
+
+// The target comes from the path the page declares; failing that, from the
+// route map; failing that, the other locale's home. Never a broken link.
+const hrefFor = (target: Locale) =>
+  target === locale
+    ? Astro.url.pathname
+    : (alternatePath ??
+      translatedRoute(Astro.url.pathname, target) ??
+      (target === 'es' ? '/' : `/${target}/`))
+---
+
+<div
+  class="flex border border-line font-mono text-[10.5px]"
+  role="group"
+  aria-label={t('lang.label')}
+>
+  {
+    LOCALES.map((code) => (
+      <a
+        href={hrefFor(code)}
+        hreflang={code}
+        aria-current={code === locale ? 'true' : undefined}
+        class:list={[
+          'px-2 py-1 uppercase transition-colors',
+          code === locale
+            ? 'bg-accent text-on-accent'
+            : 'text-muted hover:text-ink',
+        ]}
+      >
+        {code}
+      </a>
+    ))
+  }
+</div>
