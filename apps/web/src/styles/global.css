@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/*
+  ─────────────────────────────────────────────────────────────────────────
+  DESIGN SYSTEM — th3khan
+  ─────────────────────────────────────────────────────────────────────────
+
+  Where the values come from:
+    · Dark scale and accent → "Direccion B - Consola" (the approved design)
+    · Light scale           → "Direccion A - Ficha tecnica"
+    · Accent #F4AF00        → the 3K monogram in the logo. Not an arbitrary
+                              pop colour: it is the brand.
+
+  Three theme states, not two:
+    :root                     → light (the unmarked default)
+    prefers-color-scheme:dark → dark when the system asks for it and the
+                                visitor has not explicitly chosen light
+    [data-theme="dark|light"] → explicit choice, always wins
+
+  No component declares a literal colour: everything goes through these
+  tokens. A colour defined only inside a @media or a [data-theme] block
+  never applies in the unmarked state, and that is where unreadable pages
+  come from.
+*/
+
+:root {
+  /* surfaces */
+  --ground: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f2f2f2;
+  --line: #e3e3e3;
+  --line-strong: #c9c9c9;
+
+  /* text */
+  --ink: #101010;
+  --ink-2: #3a3a3a;
+  --muted: #767676;
+
+  /* accent */
+  --accent: #f4af00; /* fills and rules */
+  --accent-ink: #8a6200; /* the amber WHEN IT IS TEXT or a link */
+  --on-accent: #101010; /* text sitting on an amber fill */
+
+  --selection-bg: #f4af00;
+  --selection-ink: #101010;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #08090a;
+    --surface: #0f1113;
+    --surface-2: #14171a;
+    --line: #1e2226;
+    --line-strong: #2c3238;
+
+    --ink: #e8eaed;
+    --ink-2: #8b9198;
+    --muted: #5b6169;
+
+    --accent: #f4af00;
+    --accent-ink: #f4af00; /* on a dark ground the amber is legible */
+    --on-accent: #08090a;
+
+    --selection-bg: #f4af00;
+    --selection-ink: #08090a;
+  }
+}
+
+:root[data-theme="dark"] {
+  --ground: #08090a;
+  --surface: #0f1113;
+  --surface-2: #14171a;
+  --line: #1e2226;
+  --line-strong: #2c3238;
+
+  --ink: #e8eaed;
+  --ink-2: #8b9198;
+  --muted: #5b6169;
+
+  --accent: #f4af00;
+  --accent-ink: #f4af00;
+  --on-accent: #08090a;
+
+  --selection-bg: #f4af00;
+  --selection-ink: #08090a;
+}
+
+/*
+  Bridge to Tailwind 4: exposes the tokens as utilities (bg-ground,
+  text-ink, border-line…). `inline` keeps them following the theme
+  cascade instead of freezing at the :root value.
+*/
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+/* ── Base ────────────────────────────────────────────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+  /* Columnar data lines up: costs, durations, dates. */
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-ink);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/*
+  Wide content — tables, code blocks, diagrams — scrolls inside its own
+  container. The page body never scrolls horizontally.
+*/
+.scroll-x {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
