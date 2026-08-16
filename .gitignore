@@ -1,0 +1,24 @@
+# dependencias
+node_modules/
+.pnpm-store/
+
+# build
+dist/
+.astro/
+.output/
+
+# entorno
+.env
+.env.*
+!.env.example
+
+# editores y sistema
+.DS_Store
+Thumbs.db
+*.log
+
+# herramientas
+.vercel/
+coverage/
+test-results/
+playwright-report/

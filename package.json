@@ -1,0 +1,20 @@
+{
+  "name": "th3khan-web",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @th3khan/web dev",
+    "build": "pnpm --filter @th3khan/web build",
+    "preview": "pnpm --filter @th3khan/web preview",
+    "check": "pnpm --filter @th3khan/web check",
+    "lint": "biome check .",
+    "format": "biome format --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.8"
+  }
+}
