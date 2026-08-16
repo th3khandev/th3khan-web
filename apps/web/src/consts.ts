@@ -1,0 +1,57 @@
+/**
+ * Site constants. Single source for SEO, feeds, sitemap and metadata.
+ * Also imported from astro.config.mjs, so it must not depend on anything
+ * from `astro:*`.
+ */
+
+export const SITE_URL = 'https://th3khan.com'
+
+export const LOCALES = ['es', 'en'] as const
+export type Locale = (typeof LOCALES)[number]
+
+export const DEFAULT_LOCALE: Locale = 'es'
+
+export const AUTHOR = {
+  name: 'Anthony García',
+  fullName: 'Anthony Deyvis García Méndez',
+  handle: 'th3khan',
+  email: 'anthony@th3khan.com',
+  location: 'Aragua, VE',
+  timezone: 'UTC−4',
+  github: 'https://github.com/th3khandev',
+  linkedin: 'https://www.linkedin.com/in/th3khandev/',
+  cv: '/cv-anthony-garcia.pdf',
+} as const
+
+/**
+ * Year of the first professional role. The experience figure shown on the
+ * home page and the profile is derived from it, so it changes in one place.
+ *
+ * TODO(anthony): verify. LinkedIn starts in March 2019; the design drafts
+ * claimed eight years. Raise it if there is earlier unlisted experience.
+ */
+export const CAREER_START_YEAR = 2019
+
+export const YEARS_EXPERIENCE = new Date().getFullYear() - CAREER_START_YEAR
+
+/** BCP-47 language tag per locale, for `<html lang>` and feeds. */
+export const HTML_LANG: Record<Locale, string> = {
+  es: 'es-ES',
+  en: 'en-US',
+}
+
+export const SITE: Record<Locale, { title: string; description: string }> = {
+  es: {
+    title: 'Anthony García — th3khan',
+    description:
+      'Pongo agentes de IA a trabajar dentro de equipos de desarrollo reales: con gates, trazabilidad y costes medidos, no con demos.',
+  },
+  en: {
+    title: 'Anthony García — th3khan',
+    description:
+      'I put AI agents to work inside real engineering teams — with gates, traceability and measured cost, not demos.',
+  },
+}
+
+export const isLocale = (value: string): value is Locale =>
+  (LOCALES as readonly string[]).includes(value)

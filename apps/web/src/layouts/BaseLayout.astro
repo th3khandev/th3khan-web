@@ -1,0 +1,137 @@
+---
+import { Font } from 'astro:assets'
+import { AUTHOR, DEFAULT_LOCALE, HTML_LANG, type Locale, SITE } from '../consts.js'
+import Footer from '../components/Footer.astro'
+import Header from '../components/Header.astro'
+import { getLocaleFromUrl, otherLocale } from '../i18n/ui.js'
+import '../styles/global.css'
+
+interface Props {
+  title?: string
+  description?: string
+  /** Equivalent path in the other locale. Without it there is no hreflang. */
+  alternatePath?: string
+  /** `website` for pages, `article` for blog entries. */
+  ogType?: 'website' | 'article'
+  image?: string
+  /** External canonical when the text is syndicated elsewhere. */
+  canonicalOverride?: string
+  noindex?: boolean
+}
+
+const locale: Locale = getLocaleFromUrl(Astro.url)
+const other = otherLocale(locale)
+
+const {
+  title,
+  description = SITE[locale].description,
+  alternatePath,
+  ogType = 'website',
+  image = '/og-default.png',
+  canonicalOverride,
+  noindex = false,
+} = Astro.props
+
+const pageTitle = title ? `${title} · ${AUTHOR.name}` : SITE[locale].title
+const canonical = canonicalOverride ?? new URL(Astro.url.pathname, Astro.site).href
+const ogImage = new URL(image, Astro.site).href
+
+// Alternate language links. Emitted only when the counterpart exists:
+// declaring an hreflang that 404s is worse than not declaring one.
+const alternates = alternatePath
+  ? [
+      { locale, href: new URL(Astro.url.pathname, Astro.site).href },
+      { locale: other, href: new URL(alternatePath, Astro.site).href },
+    ]
+  : []
+
+const xDefault = alternates.find((a) => a.locale === DEFAULT_LOCALE)?.href
+
+// The feed is a file, not a directory: no trailing slash.
+const rssPath = locale === DEFAULT_LOCALE ? '/rss.xml' : `/${locale}/rss.xml`
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: AUTHOR.name,
+  alternateName: AUTHOR.handle,
+  url: Astro.site?.href,
+  email: AUTHOR.email,
+  sameAs: [AUTHOR.github, AUTHOR.linkedin],
+}
+---
+
+<!doctype html>
+<html lang={HTML_LANG[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <Font cssVariable="--font-sans" preload />
+    <Font cssVariable="--font-mono" />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    {
+      alternates.map((alt) => (
+        <link rel="alternate" hreflang={alt.locale} href={alt.href} />
+      ))
+    }
+    {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
+
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={SITE[locale].title}
+      href={new URL(rssPath, Astro.site).href}
+    />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={HTML_LANG[locale].replace('-', '_')} />
+    <meta property="og:site_name" content={AUTHOR.name} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(personJsonLd)}
+      is:inline
+    />
+
+    <!-- Theme before first paint: avoids the wrong-theme flash. -->
+    <script is:inline>
+      const stored = localStorage.getItem('theme')
+      const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches
+      document.documentElement.dataset.theme = stored ?? (prefersDark ? 'dark' : 'light')
+    </script>
+  </head>
+
+  <body class="min-h-dvh bg-ground font-sans text-ink antialiased">
+    <a
+      href="#main-content"
+      class="sr-only bg-accent px-4 py-2 font-mono text-xs text-on-accent focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
+    >
+      {locale === 'es' ? 'Saltar al contenido' : 'Skip to content'}
+    </a>
+
+    <div class="flex min-h-dvh flex-col">
+      <Header locale={locale} alternatePath={alternatePath} />
+      <main id="main-content" class="flex-1">
+        <slot />
+      </main>
+      <Footer locale={locale} />
+    </div>
+  </body>
+</html>
