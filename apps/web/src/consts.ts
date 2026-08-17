@@ -4,7 +4,7 @@
  * from `astro:*`.
  */
 
-export const SITE_URL = 'https://th3khan.com'
+export const SITE_URL = 'https://th3khan.dev'
 
 export const LOCALES = ['es', 'en'] as const
 export type Locale = (typeof LOCALES)[number]
@@ -13,9 +13,9 @@ export const DEFAULT_LOCALE: Locale = 'es'
 
 export const AUTHOR = {
   name: 'Anthony García',
-  fullName: 'Anthony Deyvis García Méndez',
+  fullName: 'Anthony Deyvis Garcia Mendez',
   handle: 'th3khan',
-  email: 'anthony@th3khan.com',
+  email: 'anthony@th3khan.dev',
   location: 'Aragua, VE',
   timezone: 'UTC−4',
   github: 'https://github.com/th3khandev',
@@ -30,7 +30,7 @@ export const AUTHOR = {
  * TODO(anthony): verify. LinkedIn starts in March 2019; the design drafts
  * claimed eight years. Raise it if there is earlier unlisted experience.
  */
-export const CAREER_START_YEAR = 2019
+export const CAREER_START_YEAR = 2017
 
 export const YEARS_EXPERIENCE = new Date().getFullYear() - CAREER_START_YEAR
 
