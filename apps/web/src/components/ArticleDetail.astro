@@ -1,0 +1,207 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { render } from 'astro:content'
+import { AUTHOR, type Locale } from '../consts.js'
+import { route } from '../i18n/routes.js'
+import { useTranslations } from '../i18n/ui.js'
+import { formatDate } from '../lib/dates.js'
+import { readingTime } from '../lib/reading-time.js'
+
+interface Props {
+  post: CollectionEntry<'blog'>
+  locale: Locale
+  /** Path to the same article in the other locale, when it exists. */
+  translationHref?: string
+}
+
+const { post, locale, translationHref } = Astro.props
+const { data } = post
+const t = useTranslations(locale)
+const { Content, headings } = await render(post)
+
+// Only the top level: a table of contents that mirrors every h3 stops being
+// a map and becomes a second copy of the article.
+const toc = headings.filter((heading) => heading.depth === 2)
+
+const url = new URL(Astro.url.pathname, Astro.site).href
+const shareText = `${data.title} — ${AUTHOR.name}`
+const shareLinkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`
+const shareX = `https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(url)}`
+
+const longDate = (date: Date) =>
+  formatDate(date, locale, { day: '2-digit', month: 'long', year: 'numeric' })
+---
+
+<article class="mx-auto max-w-6xl px-6 pb-8">
+  <div class="pt-10">
+    <a
+      href={route('writing', locale)}
+      class="font-mono text-[11.5px] text-ink-2 transition-colors hover:text-accent-ink"
+    >
+      ← {t('writing.back')}
+    </a>
+  </div>
+
+  <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-16">
+    <!--
+      `min-w-0` is load bearing: a grid item defaults to min-width:auto, so the
+      code blocks refuse to shrink and push the page body sideways on a phone.
+    -->
+    <div class="min-w-0 max-w-[70ch] pt-6">
+      <div
+        class="flex flex-wrap items-center gap-x-3.5 gap-y-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted"
+      >
+        <span class="text-accent-ink">{t(`writing.cat.${data.category}`)}</span>
+        <time datetime={data.pubDate.toISOString()}>{longDate(data.pubDate)}</time>
+        <span>{readingTime(post.body)} {t('blog.readingTime')}</span>
+        {
+          translationHref && (
+            <a
+              href={translationHref}
+              class="text-ink-2 underline underline-offset-4 transition-colors hover:text-accent-ink"
+            >
+              {t('writing.readInOther')}
+            </a>
+          )
+        }
+      </div>
+
+      <h1
+        class="mt-5 text-3xl font-semibold leading-[1.05] tracking-[-0.04em] text-balance sm:text-4xl lg:text-[46px]"
+      >
+        {data.title}
+      </h1>
+
+      <p class="mt-5 text-lg leading-[1.55] text-ink-2 sm:text-xl">{data.description}</p>
+
+      {
+        data.updatedDate && (
+          <p class="mt-4 font-mono text-[11px] text-muted">
+            {t('writing.updated')}{' '}
+            <time datetime={data.updatedDate.toISOString()}>
+              {longDate(data.updatedDate)}
+            </time>
+          </p>
+        )
+      }
+
+      <div class="prose mt-8 border-t border-line pt-8">
+        <Content />
+      </div>
+
+      {
+        data.tags.length > 0 && (
+          <ul class="mt-10 flex flex-wrap gap-1.5 font-mono text-[10.5px] text-ink-2">
+            {data.tags.map((tag) => (
+              <li class="border border-line px-2 py-1">{tag}</li>
+            ))}
+          </ul>
+        )
+      }
+
+      <footer class="mt-10 flex gap-5 border-t border-line pt-7">
+        <img
+          src="/logo.png"
+          alt=""
+          width="46"
+          height="46"
+          class="size-11 shrink-0 rounded-full"
+        />
+        <div>
+          <p class="text-[15px] font-semibold">{AUTHOR.name}</p>
+          <p class="mt-1.5 max-w-[56ch] text-sm leading-[1.55] text-ink-2">
+            {t('writing.authorBio')}
+          </p>
+          <div class="mt-3 flex gap-4 font-mono text-[11.5px] text-ink-2">
+            <a
+              href={AUTHOR.linkedin}
+              rel="noopener"
+              class="transition-colors hover:text-accent-ink">LinkedIn</a
+            >
+            <a
+              href={AUTHOR.github}
+              rel="noopener"
+              class="transition-colors hover:text-accent-ink">GitHub</a
+            >
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Sidebar last in the source order: on a phone the article comes first. -->
+    <aside class="lg:pt-24">
+      <div class="lg:sticky lg:top-24">
+        {
+          toc.length > 1 && (
+            <nav aria-labelledby="toc-heading">
+              <p
+                id="toc-heading"
+                class="border-b border-line pb-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted"
+              >
+                {t('writing.toc')}
+              </p>
+              <ul class="mt-3.5 flex flex-col gap-2.5 text-[13px] leading-snug">
+                {toc.map((heading) => (
+                  <li>
+                    <a
+                      href={`#${heading.slug}`}
+                      class="text-ink-2 transition-colors hover:text-accent-ink"
+                    >
+                      {heading.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )
+        }
+
+        <div
+          class:list={[
+            'flex flex-col items-start gap-2.5 font-mono text-[11px]',
+            toc.length > 1 ? 'mt-6 border-t border-line pt-4' : '',
+          ]}
+        >
+          <a
+            href={shareLinkedIn}
+            rel="noopener"
+            target="_blank"
+            class="text-ink-2 transition-colors hover:text-accent-ink"
+          >
+            {t('writing.shareLinkedin')}
+          </a>
+          <a
+            href={shareX}
+            rel="noopener"
+            target="_blank"
+            class="text-ink-2 transition-colors hover:text-accent-ink"
+          >
+            {t('writing.shareX')}
+          </a>
+          <button
+            type="button"
+            data-copy-link
+            data-copied={t('writing.copied')}
+            class="text-left text-ink-2 transition-colors hover:text-accent-ink"
+          >
+            {t('writing.copyLink')}
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</article>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-copy-link]')
+  if (button) {
+    const idle = button.textContent
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(window.location.href)
+      button.textContent = button.dataset.copied ?? idle
+      setTimeout(() => {
+        button.textContent = idle
+      }, 2000)
+    })
+  }
+</script>

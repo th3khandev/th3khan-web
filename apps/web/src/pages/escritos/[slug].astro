@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content'
+import ArticleDetail from '../../components/ArticleDetail.astro'
+import { route } from '../../i18n/routes.js'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { byLocale, findTranslation, slugFromId } from '../../lib/content.js'
+
+export async function getStaticPaths() {
+  const all = await getCollection('blog')
+  const counterparts = byLocale(all, 'en')
+
+  return byLocale(all, 'es').map((post) => {
+    const other = findTranslation(counterparts, post.data.translationKey, 'en')
+    return {
+      params: { slug: slugFromId(post.id) },
+      props: {
+        post,
+        alternatePath: other
+          ? `${route('writing', 'en')}${slugFromId(other.id)}/`
+          : undefined,
+      },
+    }
+  })
+}
+
+const { post, alternatePath } = Astro.props
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  alternatePath={alternatePath}
+  canonicalOverride={post.data.canonical}
+  ogType="article"
+>
+  <ArticleDetail post={post} locale="es" translationHref={alternatePath} />
+</BaseLayout>
