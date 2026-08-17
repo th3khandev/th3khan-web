@@ -1,0 +1,67 @@
+---
+interface Props {
+  /** Accessible name for the group of buttons. */
+  label: string
+  allLabel: string
+  options: { value: string; label: string }[]
+  /** id of the container whose `[data-category]` children get filtered. */
+  target: string
+}
+
+const { label, allLabel, options, target } = Astro.props
+
+const chip =
+  'inline-flex min-h-11 items-center border border-line px-3 text-ink-2 transition-colors hover:border-line-strong aria-pressed:border-accent aria-pressed:text-accent-ink'
+---
+
+<!--
+  Filtering is client side and additive: with JavaScript off every row stays
+  visible, which is the correct outcome for a list of eight items.
+-->
+<div class="scroll-x -mx-6 mt-8 px-6 sm:mx-0 sm:px-0">
+  <div
+    role="group"
+    aria-label={label}
+    data-filter-group
+    data-target={target}
+    class="flex w-max gap-2 font-mono text-[11px]"
+  >
+    <button type="button" data-value="all" aria-pressed="true" class={chip}>
+      {allLabel}
+    </button>
+    {
+      options.map((option) => (
+        <button
+          type="button"
+          data-value={option.value}
+          aria-pressed="false"
+          class={chip}
+        >
+          {option.label}
+        </button>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  for (const group of document.querySelectorAll<HTMLElement>('[data-filter-group]')) {
+    const targetId = group.dataset.target
+    const list = targetId ? document.getElementById(targetId) : null
+    if (!list) continue
+
+    group.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement | null
+      const pressed = target?.closest<HTMLButtonElement>('button[data-value]')
+      if (!pressed) return
+
+      const value = pressed.dataset.value
+      for (const chip of group.querySelectorAll<HTMLButtonElement>('button[data-value]')) {
+        chip.setAttribute('aria-pressed', String(chip === pressed))
+      }
+      for (const item of list.querySelectorAll<HTMLElement>('[data-category]')) {
+        item.hidden = value !== 'all' && item.dataset.category !== value
+      }
+    })
+  }
+</script>

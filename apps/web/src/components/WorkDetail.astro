@@ -1,0 +1,136 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { render } from 'astro:content'
+import type { Locale } from '../consts.js'
+import { route } from '../i18n/routes.js'
+import { useTranslations } from '../i18n/ui.js'
+
+interface Props {
+  project: CollectionEntry<'projects'>
+  locale: Locale
+  /** Position in the ordered list, already formatted as "01". */
+  index: string
+}
+
+const { project, locale, index } = Astro.props
+const { data } = project
+const t = useTranslations(locale)
+const { Content } = await render(project)
+
+interface MetaCell {
+  label: string
+  value: string
+  /** The status cell is the one that carries colour: it is the caveat. */
+  accent?: boolean
+}
+
+// Only the cells with a value: an empty "Role —" column says nothing and
+// costs a quarter of the bar.
+const meta: MetaCell[] = [
+  data.role ? { label: t('work.role'), value: data.role } : null,
+  { label: t('work.year'), value: String(data.year) },
+  data.stack.length > 0 ? { label: t('work.stack'), value: data.stack.join(' · ') } : null,
+  data.status ? { label: t('work.status'), value: data.status, accent: true } : null,
+].filter((cell) => cell !== null)
+---
+
+<article class="pb-8">
+  <div class="mx-auto max-w-6xl px-6 pt-10">
+    <a
+      href={route('work', locale)}
+      class="font-mono text-[11.5px] text-ink-2 transition-colors hover:text-accent-ink"
+    >
+      ← {t('work.back')}
+    </a>
+  </div>
+
+  <header class="mx-auto max-w-6xl px-6 pt-6">
+    <p class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-accent-ink">
+      {t('work.case')} {index}
+    </p>
+    <h1
+      class="mt-4 max-w-[20ch] text-3xl font-semibold leading-[1.04] tracking-[-0.04em] text-balance sm:text-4xl lg:text-5xl"
+    >
+      {data.title}
+    </h1>
+    <p class="mt-5 max-w-[62ch] text-lg leading-[1.55] text-ink-2">
+      {data.description}
+    </p>
+  </header>
+
+  <dl
+    class="mx-auto mt-10 grid max-w-6xl grid-cols-2 gap-px border-y border-line bg-line sm:grid-cols-4"
+  >
+    {
+      meta.map((cell) => (
+        <div class="bg-ground px-6 py-5">
+          <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+            {cell.label}
+          </dt>
+          <dd
+            class:list={[
+              'mt-2 text-sm',
+              cell.accent ? 'text-accent-ink' : 'text-ink',
+            ]}
+          >
+            {cell.value}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <div class="mx-auto grid max-w-6xl gap-10 px-6 pt-12 lg:grid-cols-2 lg:gap-14">
+    <section>
+      <h2 class="text-xl font-semibold tracking-[-0.02em]">{t('work.problem')}</h2>
+      <p class="mt-3.5 text-base leading-[1.65] text-ink-2">{data.problem}</p>
+    </section>
+    <section>
+      <h2 class="text-xl font-semibold tracking-[-0.02em]">{t('work.decision')}</h2>
+      <p class="mt-3.5 text-base leading-[1.65] text-ink-2">{data.decision}</p>
+    </section>
+  </div>
+
+  <div class="mx-auto max-w-6xl px-6 pt-11">
+    <div class="border border-l-[3px] border-line border-l-accent bg-surface px-7 py-7 sm:px-9">
+      <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+        {t('work.result')}
+      </p>
+      <p
+        class="mt-3 max-w-[34ch] text-xl font-semibold leading-[1.25] tracking-[-0.025em] text-balance text-ink sm:text-2xl"
+      >
+        {data.result}
+      </p>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-6xl px-6 pt-12">
+    <div class="prose max-w-[70ch]">
+      <Content />
+    </div>
+  </div>
+
+  {
+    (data.repo || data.article) && (
+      <div class="mx-auto flex max-w-6xl flex-wrap gap-3 px-6 pt-10">
+        {data.repo && (
+          <a
+            href={data.repo}
+            rel="noopener"
+            class="border border-line px-5 py-3 font-mono text-xs text-ink transition-colors hover:border-line-strong"
+          >
+            {t('work.repo')}
+          </a>
+        )}
+        {data.article && (
+          <a
+            href={`${route('writing', locale)}${data.article}/`}
+            class="border border-line px-5 py-3 font-mono text-xs text-ink transition-colors hover:border-line-strong"
+          >
+            {t('work.article')}
+          </a>
+        )}
+      </div>
+    )
+  }
+</article>

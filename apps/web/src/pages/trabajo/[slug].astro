@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content'
+import WorkDetail from '../../components/WorkDetail.astro'
+import { route } from '../../i18n/routes.js'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { byLocale, findTranslation, slugFromId } from '../../lib/content.js'
+
+export async function getStaticPaths() {
+  const all = await getCollection('projects')
+  const published = byLocale(all, 'es').sort((a, b) => a.data.order - b.data.order)
+  // Drafts are excluded first: linking a counterpart that never gets built
+  // is the one thing worse than having no counterpart at all.
+  const counterparts = byLocale(all, 'en')
+
+  return published.map((project, i) => {
+    const other = findTranslation(counterparts, project.data.translationKey, 'en')
+    return {
+      params: { slug: slugFromId(project.id) },
+      props: {
+        project,
+        index: String(i + 1).padStart(2, '0'),
+        alternatePath: other
+          ? `${route('work', 'en')}${slugFromId(other.id)}/`
+          : undefined,
+      },
+    }
+  })
+}
+
+const { project, index, alternatePath } = Astro.props
+---
+
+<BaseLayout
+  title={project.data.title}
+  description={project.data.description}
+  alternatePath={alternatePath}
+>
+  <WorkDetail project={project} locale="es" index={index} />
+</BaseLayout>

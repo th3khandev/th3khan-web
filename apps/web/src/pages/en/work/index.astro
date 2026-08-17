@@ -1,0 +1,16 @@
+---
+import WorkIndex from '../../../components/WorkIndex.astro'
+import { route } from '../../../i18n/routes.js'
+import { useTranslations } from '../../../i18n/ui.js'
+import BaseLayout from '../../../layouts/BaseLayout.astro'
+
+const t = useTranslations('en')
+---
+
+<BaseLayout
+  title={t('nav.work')}
+  description={t('work.intro')}
+  alternatePath={route('work', 'es')}
+>
+  <WorkIndex locale="en" />
+</BaseLayout>

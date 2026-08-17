@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content'
+import FilterChips from '../components/FilterChips.astro'
+import WorkRow from '../components/WorkRow.astro'
+import type { Locale } from '../consts.js'
+import { useTranslations } from '../i18n/ui.js'
+import { PROJECT_CATEGORIES } from '../lib/categories.js'
+import { byLocale } from '../lib/content.js'
+import PageHeader from './PageHeader.astro'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = useTranslations(locale)
+
+const projects = byLocale(await getCollection('projects'), locale).sort(
+  (a, b) => a.data.order - b.data.order,
+)
+
+// Only offer a filter for a category that actually has entries: an empty
+// result set reads as a broken page, not as an empty category.
+const present = new Set(projects.map((project) => project.data.category))
+const options = PROJECT_CATEGORIES.filter((category) => present.has(category)).map(
+  (category) => ({ value: category, label: t(`work.cat.${category}`) }),
+)
+---
+
+<PageHeader eyebrow={t('nav.work')} title={t('work.title')} intro={t('work.intro')} />
+
+<section class="mx-auto max-w-6xl px-6 pb-4">
+  {
+    projects.length > 0 ? (
+      <>
+        {options.length > 1 && (
+          <FilterChips
+            label={t('filter.label')}
+            allLabel={t('filter.all')}
+            options={options}
+            target="work-list"
+          />
+        )}
+        <div id="work-list" class="mt-8 border-t border-line">
+          {projects.map((project, i) => (
+            <WorkRow
+              project={project}
+              locale={locale}
+              index={String(i + 1).padStart(2, '0')}
+            />
+          ))}
+        </div>
+      </>
+    ) : (
+      <p class="py-12 font-mono text-sm text-muted">{t('projects.empty')}</p>
+    )
+  }
+</section>

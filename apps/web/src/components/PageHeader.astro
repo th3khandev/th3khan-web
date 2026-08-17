@@ -1,0 +1,30 @@
+---
+interface Props {
+  /** Mono label above the title. Rendered uppercase by CSS, not by the string. */
+  eyebrow: string
+  title: string
+  intro?: string
+}
+
+const { eyebrow, title, intro } = Astro.props
+---
+
+<header class="mx-auto max-w-6xl px-6 pt-12 sm:pt-16">
+  <p class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-2">
+    {eyebrow}
+  </p>
+
+  <h1
+    class="mt-5 max-w-[20ch] text-3xl font-semibold leading-[1.06] tracking-[-0.035em] text-balance sm:text-4xl lg:text-[44px]"
+  >
+    {title}
+  </h1>
+
+  {
+    intro && (
+      <p class="mt-5 max-w-[64ch] text-base leading-relaxed text-ink-2 sm:text-[17px]">
+        {intro}
+      </p>
+    )
+  }
+</header>
