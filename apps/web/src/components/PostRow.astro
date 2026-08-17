@@ -1,8 +1,9 @@
 ---
 import type { CollectionEntry } from 'astro:content'
-import { HTML_LANG, type Locale } from '../consts.js'
+import type { Locale } from '../consts.js'
 import { route } from '../i18n/routes.js'
 import { slugFromId } from '../lib/content.js'
+import { formatDate } from '../lib/dates.js'
 
 interface Props {
   post: CollectionEntry<'blog'>
@@ -15,10 +16,7 @@ const { post, locale, readingTime } = Astro.props
 const { data } = post
 const href = `${route('writing', locale)}${slugFromId(post.id)}/`
 
-const dateLabel = data.pubDate.toLocaleDateString(HTML_LANG[locale], {
-  day: '2-digit',
-  month: 'short',
-})
+const dateLabel = formatDate(data.pubDate, locale, { day: '2-digit', month: 'short' })
 ---
 
 <a
