@@ -16,7 +16,7 @@ export async function getStaticPaths() {
       props: {
         post,
         alternatePath: other
-          ? `${route('writing', 'en')}${slugFromId(other.id)}/`
+          ? `${route('blog', 'en')}${slugFromId(other.id)}/`
           : undefined,
       },
     }

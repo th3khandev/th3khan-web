@@ -13,7 +13,7 @@ interface Props {
 
 const { project, locale, index } = Astro.props
 const { data } = project
-const href = `${route('work', locale)}${slugFromId(project.id)}/`
+const href = `${route('portfolio', locale)}${slugFromId(project.id)}/`
 ---
 
 <a

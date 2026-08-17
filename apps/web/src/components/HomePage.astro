@@ -53,10 +53,10 @@ const posts = byNewest(byLocale(await getCollection('blog'), locale)).slice(0, 3
 
       <div class="mt-9 flex flex-wrap gap-2.5">
         <a
-          href={route('work', locale)}
+          href={route('portfolio', locale)}
           class="bg-accent px-5 py-3 text-sm font-semibold text-on-accent transition-opacity hover:opacity-90"
         >
-          {t('home.seeWork')}
+          {t('home.seePortfolio')}
         </a>
         <a
           href={route('contact', locale)}
@@ -102,12 +102,12 @@ const posts = byNewest(byLocale(await getCollection('blog'), locale)).slice(0, 3
 
 <StatBar stats={content.stats} />
 
-<!-- Selected work -->
+<!-- Featured cases -->
 <section class="mx-auto max-w-6xl px-6 pt-16">
   <SectionHead
-    title={t('home.selectedWork')}
-    actionLabel={t('home.allWork')}
-    actionHref={route('work', locale)}
+    title={t('home.featuredCases')}
+    actionLabel={t('home.allPortfolio')}
+    actionHref={route('portfolio', locale)}
   />
   {
     projects.length > 0 ? (
@@ -126,12 +126,12 @@ const posts = byNewest(byLocale(await getCollection('blog'), locale)).slice(0, 3
   }
 </section>
 
-<!-- Recent writing -->
+<!-- Latest posts -->
 <section class="mx-auto max-w-6xl px-6 pt-16">
   <SectionHead
-    title={t('home.recentWriting')}
-    actionLabel={t('home.allWriting')}
-    actionHref={route('writing', locale)}
+    title={t('home.latestPosts')}
+    actionLabel={t('home.allPosts')}
+    actionHref={route('blog', locale)}
   />
   {
     posts.length > 0 ? (

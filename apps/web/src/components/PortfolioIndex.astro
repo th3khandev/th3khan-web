@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content'
 import FilterChips from '../components/FilterChips.astro'
-import WorkRow from '../components/WorkRow.astro'
+import PortfolioRow from '../components/PortfolioRow.astro'
 import type { Locale } from '../consts.js'
 import { useTranslations } from '../i18n/ui.js'
 import { PROJECT_CATEGORIES } from '../lib/categories.js'
@@ -23,11 +23,11 @@ const projects = byLocale(await getCollection('projects'), locale).sort(
 // result set reads as a broken page, not as an empty category.
 const present = new Set(projects.map((project) => project.data.category))
 const options = PROJECT_CATEGORIES.filter((category) => present.has(category)).map(
-  (category) => ({ value: category, label: t(`work.cat.${category}`) }),
+  (category) => ({ value: category, label: t(`portfolio.cat.${category}`) }),
 )
 ---
 
-<PageHeader eyebrow={t('nav.work')} title={t('work.title')} intro={t('work.intro')} />
+<PageHeader eyebrow={t('nav.portfolio')} title={t('portfolio.title')} intro={t('portfolio.intro')} />
 
 <section class="mx-auto max-w-6xl px-6 pb-4">
   {
@@ -38,12 +38,12 @@ const options = PROJECT_CATEGORIES.filter((category) => present.has(category)).m
             label={t('filter.label')}
             allLabel={t('filter.all')}
             options={options}
-            target="work-list"
+            target="portfolio-list"
           />
         )}
-        <div id="work-list" class="mt-8 border-t border-line">
+        <div id="portfolio-list" class="mt-8 border-t border-line">
           {projects.map((project, i) => (
-            <WorkRow
+            <PortfolioRow
               project={project}
               locale={locale}
               index={String(i + 1).padStart(2, '0')}

@@ -21,7 +21,7 @@ export async function GET(context: APIContext) {
       pubDate: post.data.pubDate,
       // Built from the route map, never hand-written: a feed link that 404s
       // is invisible here and only shows up in somebody else's reader.
-      link: `${route('writing', 'es')}${slugFromId(post.id)}/`,
+      link: `${route('blog', 'es')}${slugFromId(post.id)}/`,
     })),
   })
 }

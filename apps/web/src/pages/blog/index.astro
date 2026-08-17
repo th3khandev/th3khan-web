@@ -1,5 +1,5 @@
 ---
-import WorkIndex from '../../components/WorkIndex.astro'
+import BlogIndex from '../../components/BlogIndex.astro'
 import { route } from '../../i18n/routes.js'
 import { useTranslations } from '../../i18n/ui.js'
 import BaseLayout from '../../layouts/BaseLayout.astro'
@@ -8,9 +8,9 @@ const t = useTranslations('es')
 ---
 
 <BaseLayout
-  title={t('nav.work')}
-  description={t('work.intro')}
-  alternatePath={route('work', 'en')}
+  title={t('nav.blog')}
+  description={t('blog.intro')}
+  alternatePath={route('blog', 'en')}
 >
-  <WorkIndex locale="es" />
+  <BlogIndex locale="es" />
 </BaseLayout>

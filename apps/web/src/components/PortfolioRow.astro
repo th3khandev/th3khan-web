@@ -14,7 +14,7 @@ interface Props {
 const { project, locale, index } = Astro.props
 const { data } = project
 const t = useTranslations(locale)
-const href = `${route('work', locale)}${slugFromId(project.id)}/`
+const href = `${route('portfolio', locale)}${slugFromId(project.id)}/`
 ---
 
 <a
@@ -43,6 +43,6 @@ const href = `${route('work', locale)}${slugFromId(project.id)}/`
   <span
     class="col-start-2 font-mono text-[11px] text-muted sm:col-start-4 sm:row-start-1 sm:text-right"
   >
-    {data.year} <span class="text-accent-ink">· {t('work.case')} →</span>
+    {data.year} <span class="text-accent-ink">· {t('portfolio.case')} →</span>
   </span>
 </a>

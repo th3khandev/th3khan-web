@@ -14,7 +14,7 @@ interface Props {
 
 const { post, locale, readingTime } = Astro.props
 const { data } = post
-const href = `${route('writing', locale)}${slugFromId(post.id)}/`
+const href = `${route('blog', locale)}${slugFromId(post.id)}/`
 
 const dateLabel = formatDate(data.pubDate, locale, { day: '2-digit', month: 'short' })
 ---

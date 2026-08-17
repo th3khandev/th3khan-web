@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content'
-import WorkDetail from '../../../components/WorkDetail.astro'
+import PortfolioDetail from '../../../components/PortfolioDetail.astro'
 import { route } from '../../../i18n/routes.js'
 import BaseLayout from '../../../layouts/BaseLayout.astro'
 import { byLocale, findTranslation, slugFromId } from '../../../lib/content.js'
@@ -18,7 +18,7 @@ export async function getStaticPaths() {
         project,
         index: String(i + 1).padStart(2, '0'),
         alternatePath: other
-          ? `${route('work', 'es')}${slugFromId(other.id)}/`
+          ? `${route('portfolio', 'es')}${slugFromId(other.id)}/`
           : undefined,
       },
     }
@@ -33,5 +33,5 @@ const { project, index, alternatePath } = Astro.props
   description={project.data.description}
   alternatePath={alternatePath}
 >
-  <WorkDetail project={project} locale="en" index={index} />
+  <PortfolioDetail project={project} locale="en" index={index} />
 </BaseLayout>

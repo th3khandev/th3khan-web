@@ -26,7 +26,7 @@ const rest = posts.filter((post) => post !== featured)
 
 const present = new Set(posts.map((post) => post.data.category))
 const options = POST_CATEGORIES.filter((category) => present.has(category)).map(
-  (category) => ({ value: category, label: t(`writing.cat.${category}`) }),
+  (category) => ({ value: category, label: t(`blog.cat.${category}`) }),
 )
 
 const rssPath = locale === DEFAULT_LOCALE ? '/rss.xml' : `/${locale}/rss.xml`
@@ -39,9 +39,9 @@ const shortDate = (date: Date) =>
 ---
 
 <PageHeader
-  eyebrow={t('nav.writing')}
-  title={t('writing.title')}
-  intro={t('writing.intro')}
+  eyebrow={t('nav.blog')}
+  title={t('blog.title')}
+  intro={t('blog.intro')}
 />
 
 <section class="mx-auto max-w-6xl px-6 pb-4">
@@ -55,20 +55,20 @@ const shortDate = (date: Date) =>
             label={t('filter.label')}
             allLabel={t('filter.all')}
             options={options}
-            target="writing-list"
+            target="blog-list"
           />
         )}
 
-        <div id="writing-list" class="mt-8">
+        <div id="blog-list" class="mt-8">
           {featured && (
             <a
-              href={`${route('writing', locale)}${slugFromId(featured.id)}/`}
+              href={`${route('blog', locale)}${slugFromId(featured.id)}/`}
               data-category={featured.data.category}
               class="group mb-7 flex flex-col gap-6 border border-line bg-surface px-7 py-8 transition-colors hover:border-line-strong sm:flex-row sm:items-end sm:justify-between sm:gap-10 sm:px-9"
             >
               <div>
                 <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-accent-ink">
-                  {t('writing.featured')}
+                  {t('blog.featured')}
                 </p>
                 <h2 class="mt-3.5 max-w-[22ch] text-2xl font-semibold leading-[1.12] tracking-[-0.03em] text-balance transition-colors group-hover:text-accent-ink sm:text-[32px]">
                   {featured.data.title}
@@ -90,7 +90,7 @@ const shortDate = (date: Date) =>
           <div class="border-t border-line">
             {rest.map((post) => (
               <a
-                href={`${route('writing', locale)}${slugFromId(post.id)}/`}
+                href={`${route('blog', locale)}${slugFromId(post.id)}/`}
                 data-category={post.data.category}
                 class="group grid grid-cols-[5.5rem_1fr] items-baseline gap-x-5 gap-y-1.5 border-b border-line py-6 sm:grid-cols-[6rem_1fr_8rem]"
               >
@@ -124,10 +124,10 @@ const shortDate = (date: Date) =>
         <div class="mt-11 flex flex-col gap-6 border border-line bg-surface px-7 py-8 sm:flex-row sm:items-center sm:justify-between sm:gap-9 sm:px-9">
           <div>
             <p class="text-xl font-semibold tracking-[-0.02em]">
-              {t('writing.subscribeTitle')}
+              {t('blog.subscribeTitle')}
             </p>
             <p class="mt-2 max-w-[52ch] text-sm text-ink-2">
-              {t('writing.subscribeBody')}
+              {t('blog.subscribeBody')}
             </p>
           </div>
           <div class="flex shrink-0 flex-wrap gap-2.5">
@@ -135,13 +135,13 @@ const shortDate = (date: Date) =>
               href={rssPath}
               class="bg-accent px-5 py-3 text-sm font-semibold text-on-accent transition-opacity hover:opacity-90"
             >
-              {t('writing.subscribeRss')}
+              {t('blog.subscribeRss')}
             </a>
             <a
               href={`mailto:${AUTHOR.email}`}
               class="border border-line px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-line-strong"
             >
-              {t('writing.subscribeEmail')}
+              {t('blog.subscribeEmail')}
             </a>
           </div>
         </div>

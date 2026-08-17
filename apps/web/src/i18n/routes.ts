@@ -1,14 +1,15 @@
 import { DEFAULT_LOCALE, type Locale } from '../consts.js'
 
 /**
- * Routes are translated: `/trabajo` in Spanish, `/en/work` in English.
+ * Routes are translated: `/portafolio` in Spanish, `/en/portfolio` in English.
  * An English URL carrying a Spanish slug gives away that the site is not
- * really bilingual, just translated on the surface.
+ * really bilingual, just translated on the surface. `blog` is the exception:
+ * the word is the same in both languages, so it stays as it is.
  */
 export const ROUTES = {
   home: { es: '', en: '' },
-  work: { es: 'trabajo', en: 'work' },
-  writing: { es: 'escritos', en: 'writing' },
+  portfolio: { es: 'portafolio', en: 'portfolio' },
+  blog: { es: 'blog', en: 'blog' },
   profile: { es: 'perfil', en: 'profile' },
   contact: { es: 'contacto', en: 'contact' },
 } as const satisfies Record<string, Record<Locale, string>>
@@ -26,7 +27,7 @@ export function route(key: RouteKey, locale: Locale): string {
  * The same section in the other locale, for the language switcher.
  *
  * It matches on the first segment, so an article with no counterpart lands on
- * the writing index of the other language rather than on its home page. That
+ * the blog index of the other language rather than on its home page. That
  * is the closest honest answer to "read this in English" when the English
  * version does not exist.
  */

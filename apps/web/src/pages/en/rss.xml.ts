@@ -17,7 +17,7 @@ export async function GET(context: APIContext) {
       title: post.data.title,
       description: post.data.description,
       pubDate: post.data.pubDate,
-      link: `${route('writing', 'en')}${slugFromId(post.id)}/`,
+      link: `${route('blog', 'en')}${slugFromId(post.id)}/`,
     })),
   })
 }
