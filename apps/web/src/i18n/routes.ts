@@ -23,13 +23,18 @@ export function route(key: RouteKey, locale: Locale): string {
 }
 
 /**
- * The same route in the other locale, for the switcher and for hreflang.
- * Returns `undefined` when the current path is not in the map.
+ * The same section in the other locale, for the language switcher.
+ *
+ * It matches on the first segment, so an article with no counterpart lands on
+ * the writing index of the other language rather than on its home page. That
+ * is the closest honest answer to "read this in English" when the English
+ * version does not exist.
  */
 export function translatedRoute(pathname: string, target: Locale): string | undefined {
   const clean = pathname.replace(/^\/(en)\//, '/').replace(/^\/|\/$/g, '')
+  const section = clean.split('/')[0] ?? ''
   const key = (Object.keys(ROUTES) as RouteKey[]).find((k) =>
-    Object.values(ROUTES[k]).includes(clean as never),
+    Object.values(ROUTES[k]).includes(section as never),
   )
   return key ? route(key, target) : undefined
 }

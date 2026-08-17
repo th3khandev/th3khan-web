@@ -3,7 +3,7 @@ import { Font } from 'astro:assets'
 import { AUTHOR, DEFAULT_LOCALE, HTML_LANG, type Locale, SITE } from '../consts.js'
 import Footer from '../components/Footer.astro'
 import Header from '../components/Header.astro'
-import { getLocaleFromUrl, otherLocale } from '../i18n/ui.js'
+import { getLocaleFromUrl, otherLocale, useTranslations } from '../i18n/ui.js'
 import '../styles/global.css'
 
 interface Props {
@@ -21,6 +21,7 @@ interface Props {
 
 const locale: Locale = getLocaleFromUrl(Astro.url)
 const other = otherLocale(locale)
+const t = useTranslations(locale)
 
 const {
   title,
@@ -123,7 +124,7 @@ const personJsonLd = {
       href="#main-content"
       class="sr-only bg-accent px-4 py-2 font-mono text-xs text-on-accent focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
     >
-      {locale === 'es' ? 'Saltar al contenido' : 'Skip to content'}
+      {t('a11y.skip')}
     </a>
 
     <div class="flex min-h-dvh flex-col">
