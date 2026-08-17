@@ -49,7 +49,7 @@ const stack = (labels: [string, string, string, string]): StackGroup[] => [
 
 export const HOME: Record<Locale, HomeContent> = {
   es: {
-    eyebrow: `Desarrollador full-stack senior · ${YEARS_EXPERIENCE} años · Remoto`,
+    eyebrow: `Desarrollador full-stack · ${YEARS_EXPERIENCE} años · Remoto`,
     headline: 'Pongo agentes de IA a trabajar dentro de equipos de desarrollo reales.',
     subhead:
       'Con gates que bloquean, trazabilidad de quién escribió qué y coste por tarea medido. Y antes de eso, ocho años construyendo los sistemas que las empresas usan todos los días: banca, seguros, salud, logística y retail.',
@@ -62,7 +62,7 @@ export const HOME: Record<Locale, HomeContent> = {
     stack: stack(['Lenguajes', 'Frameworks', 'Datos', 'Infra y agentes']),
   },
   en: {
-    eyebrow: `Senior full-stack developer · ${YEARS_EXPERIENCE} years · Remote`,
+    eyebrow: `Full-stack developer · ${YEARS_EXPERIENCE} years · Remote`,
     headline: 'I put AI agents to work inside real engineering teams.',
     subhead:
       'With gates that block, traceability of who wrote what, and measured cost per task. And before that, eight years building the systems companies use every day: banking, insurance, healthcare, logistics and retail.',
