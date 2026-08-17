@@ -1,0 +1,183 @@
+---
+import { AUTHOR, type Locale } from '../consts.js'
+import { useTranslations } from '../i18n/ui.js'
+import PageHeader from './PageHeader.astro'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = useTranslations(locale)
+
+const reasons = [
+  { value: 'job', label: t('contact.reason.job') },
+  { value: 'freelance', label: t('contact.reason.freelance') },
+  { value: 'technical', label: t('contact.reason.technical') },
+  { value: 'other', label: t('contact.reason.other') },
+]
+
+const field =
+  'min-h-11 w-full border border-line bg-surface px-3.5 py-3 text-sm text-ink placeholder:text-muted focus-visible:border-line-strong'
+const label = 'font-mono text-[10px] uppercase tracking-[0.14em] text-muted'
+
+const direct = [
+  { label: AUTHOR.email, href: `mailto:${AUTHOR.email}` },
+  { label: 'linkedin.com/in/th3khandev', href: AUTHOR.linkedin },
+  { label: 'github.com/th3khandev', href: AUTHOR.github },
+]
+---
+
+<PageHeader eyebrow={t('nav.contact')} title={t('contact.title')} />
+
+<section class="mx-auto max-w-6xl px-6 pt-10">
+  <div class="grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-14">
+    <!--
+      There is no submission endpoint yet, so the form composes a message and
+      hands it to the visitor's mail client. Without JavaScript the mailto
+      action does the same thing, more crudely. Neither path pretends to have
+      stored anything.
+    -->
+    <form
+      data-contact-form
+      action={`mailto:${AUTHOR.email}`}
+      method="post"
+      enctype="text/plain"
+      class="flex flex-col gap-5"
+    >
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="flex flex-col gap-2">
+          <label class={label} for="contact-name">{t('contact.name')}</label>
+          <input
+            id="contact-name"
+            name="name"
+            type="text"
+            required
+            autocomplete="name"
+            placeholder={t('contact.namePlaceholder')}
+            class={field}
+          />
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class={label} for="contact-email">{t('contact.email')}</label>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder={t('contact.emailPlaceholder')}
+            class={field}
+          />
+        </div>
+      </div>
+
+      <fieldset class="flex flex-col gap-2.5">
+        <legend class={label}>{t('contact.reason')}</legend>
+        <div class="flex flex-wrap gap-2 font-mono text-[11.5px]">
+          {
+            reasons.map((reason, i) => (
+              <label class="inline-flex min-h-11 cursor-pointer items-center border border-line px-3.5 text-ink-2 transition-colors has-[:checked]:border-accent has-[:checked]:text-accent-ink has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent">
+                <input
+                  type="radio"
+                  name="reason"
+                  value={reason.label}
+                  checked={i === 0}
+                  class="sr-only"
+                />
+                {reason.label}
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <div class="flex flex-col gap-2">
+        <label class={label} for="contact-message">{t('contact.message')}</label>
+        <textarea
+          id="contact-message"
+          name="message"
+          required
+          rows="6"
+          placeholder={t('contact.messagePlaceholder')}
+          class={field}></textarea>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <button
+          type="submit"
+          class="min-h-11 bg-accent px-6 py-3.5 text-sm font-semibold text-on-accent transition-opacity hover:opacity-90"
+        >
+          {t('contact.send')}
+        </button>
+        <p class="text-[13px] text-muted">{t('contact.reply')}</p>
+      </div>
+
+      <p class="max-w-[52ch] text-xs leading-relaxed text-muted">
+        {t('contact.mailtoNote')}
+      </p>
+    </form>
+
+    <aside class="border border-line bg-surface">
+      <div class="border-b border-line p-6">
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          {t('contact.direct')}
+        </p>
+        <div class="mt-3.5 flex flex-col gap-3 text-sm">
+          {
+            direct.map((item) => (
+              <a
+                href={item.href}
+                rel="noopener"
+                class="text-ink transition-colors hover:text-accent-ink"
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="border-b border-line p-6">
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          {t('contact.whereWhen')}
+        </p>
+        <p class="mt-3 text-sm leading-[1.65] text-ink-2">
+          {AUTHOR.location} · {AUTHOR.timezone}
+          <br />
+          {t('contact.whereWhenBody')}
+        </p>
+      </div>
+
+      <div class="p-6">
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          {t('contact.assistant')}
+        </p>
+        <p class="mt-3 text-sm leading-[1.65] text-ink-2">{t('contact.assistantBody')}</p>
+        <p
+          class="mt-3.5 border border-dashed border-line px-4 py-3 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-muted"
+        >
+          {t('contact.soon')}
+        </p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]')
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault()
+    const data = new FormData(form)
+    const name = String(data.get('name') ?? '')
+    const reason = String(data.get('reason') ?? '')
+    const email = String(data.get('email') ?? '')
+    const message = String(data.get('message') ?? '')
+
+    const subject = reason ? `${reason} — ${name}` : name
+    const body = `${message}\n\n—\n${name}\n${email}`
+    const to = form.getAttribute('action') ?? ''
+
+    window.location.href = `${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  })
+</script>

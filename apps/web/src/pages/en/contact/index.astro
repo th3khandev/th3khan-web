@@ -1,0 +1,16 @@
+---
+import ContactPage from '../../../components/ContactPage.astro'
+import { route } from '../../../i18n/routes.js'
+import { useTranslations } from '../../../i18n/ui.js'
+import BaseLayout from '../../../layouts/BaseLayout.astro'
+
+const t = useTranslations('en')
+---
+
+<BaseLayout
+  title={t('nav.contact')}
+  description={t('contact.meta')}
+  alternatePath={route('contact', 'es')}
+>
+  <ContactPage locale="en" />
+</BaseLayout>

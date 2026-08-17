@@ -1,0 +1,16 @@
+---
+import ProfilePage from '../../components/ProfilePage.astro'
+import { route } from '../../i18n/routes.js'
+import { useTranslations } from '../../i18n/ui.js'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+
+const t = useTranslations('es')
+---
+
+<BaseLayout
+  title={t('nav.profile')}
+  description={t('profile.meta')}
+  alternatePath={route('profile', 'en')}
+>
+  <ProfilePage locale="es" />
+</BaseLayout>
