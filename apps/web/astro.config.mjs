@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, fontProviders } from 'astro/config'
 
 import { DEFAULT_LOCALE, LOCALES, SITE_URL } from './src/consts.js'
+import { rehypeScrollableTables } from './src/lib/rehype-scrollable-tables.js'
 
 // https://astro.build/config
 export default defineConfig({
@@ -15,9 +16,8 @@ export default defineConfig({
     defaultLocale: DEFAULT_LOCALE,
     locales: [...LOCALES],
     routing: {
-      // El español vive en la raíz (th3khan.com/) y el inglés bajo /en/.
-      // Evita el salto de redirección en la URL que la gente teclea y que
-      // está enlazada desde LinkedIn.
+      // Spanish lives at the root (th3khan.com/) and English under /en/.
+      // Avoids a redirect hop on the URL people type and that LinkedIn links to.
       prefixDefaultLocale: false,
     },
   },
@@ -33,8 +33,8 @@ export default defineConfig({
     vue(),
   ],
 
-  // Astro descarga y auto-aloja estas fuentes: sin peticiones a un CDN de
-  // terceros en producción y con preload automático.
+  // Astro downloads and self-hosts these: no third-party CDN requests in
+  // production, and preload is handled for us.
   fonts: [
     {
       provider: fontProviders.google(),
@@ -53,6 +53,7 @@ export default defineConfig({
   ],
 
   markdown: {
+    rehypePlugins: [rehypeScrollableTables],
     shikiConfig: {
       themes: { light: 'github-light', dark: 'github-dark' },
       wrap: false,

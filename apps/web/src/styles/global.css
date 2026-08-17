@@ -150,3 +150,172 @@ summary:focus-visible,
   overflow-x: auto;
   overscroll-behavior-x: contain;
 }
+
+/*
+  The category filters hide rows with the `hidden` attribute. Those rows are
+  grids and flex containers, so the rule has to outrank the display utility
+  that puts them back on screen.
+*/
+[data-category][hidden] {
+  display: none;
+}
+
+/* ── Prose ───────────────────────────────────────────────────────────────
+   Article and case bodies. Written by hand instead of pulling in the
+   typography plugin: the whole scale is four elements wide and every value
+   has to come from a token anyway.
+*/
+
+.prose {
+  color: var(--ink-2);
+  font-size: 1.0625rem;
+  line-height: 1.72;
+}
+
+.prose > * + * {
+  margin-top: 1.25em;
+}
+
+.prose h2,
+.prose h3 {
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  /* Clears the sticky header when a table-of-contents link lands here. */
+  scroll-margin-top: 6rem;
+}
+
+.prose h2 {
+  font-size: 1.5rem;
+  margin-top: 2.25em;
+}
+
+.prose h3 {
+  font-size: 1.2rem;
+  margin-top: 1.75em;
+}
+
+.prose strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.prose a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.35rem;
+}
+
+.prose ul {
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1.25rem;
+  margin-block: 1.75em;
+  color: var(--ink);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+}
+
+.prose code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.875em;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 0.1em 0.35em;
+}
+
+.prose pre {
+  border: 1px solid var(--line);
+  padding: 1.15rem 1.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.prose pre code {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+}
+
+.prose th {
+  text-align: left;
+  font-weight: 500;
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 1rem 0.75rem 0;
+  white-space: nowrap;
+}
+
+.prose td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.85rem 1rem 0.85rem 0;
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin-block: 2.5em;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+/*
+  Shiki ships both themes in the same markup and leaves the switch to us.
+  Same three states as the tokens: unmarked light, system dark without an
+  explicit choice, explicit dark.
+*/
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .astro-code,
+  :root:not([data-theme="light"]) .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
+}
+
+:root[data-theme="dark"] .astro-code,
+:root[data-theme="dark"] .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
