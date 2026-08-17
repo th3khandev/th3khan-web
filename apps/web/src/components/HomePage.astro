@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets'
 import { getCollection } from 'astro:content'
+import portrait from '../assets/anthony-garcia.png'
 import PostRow from '../components/PostRow.astro'
 import ProjectCard from '../components/ProjectCard.astro'
 import SectionHead from '../components/SectionHead.astro'
@@ -29,43 +31,72 @@ const posts = byNewest(byLocale(await getCollection('blog'), locale)).slice(0, 3
 
 <!-- Hero -->
 <section class="mx-auto max-w-6xl px-6 pb-16 pt-16 sm:pt-20">
-  <p
-    class="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-2"
-  >
-    <span class="inline-block size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
-    {content.eyebrow}
-  </p>
+  <div class="grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.8fr)] lg:items-start lg:gap-14">
+    <div>
+      <p
+        class="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-2"
+      >
+        <span class="inline-block size-1.5 rounded-full bg-accent" aria-hidden="true"
+        ></span>
+        {content.eyebrow}
+      </p>
 
-  <h1
-    class="mt-6 max-w-[18ch] text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-balance sm:text-5xl lg:text-[57px]"
-  >
-    {content.headline}
-  </h1>
+      <h1
+        class="mt-6 max-w-[18ch] text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-balance sm:text-5xl lg:text-[57px]"
+      >
+        {content.headline}
+      </h1>
 
-  <p class="mt-6 max-w-[56ch] text-lg leading-relaxed text-ink-2">
-    {content.subhead}
-  </p>
+      <p class="mt-6 max-w-[56ch] text-lg leading-relaxed text-ink-2">
+        {content.subhead}
+      </p>
 
-  <div class="mt-9 flex flex-wrap gap-2.5">
-    <a
-      href={route('work', locale)}
-      class="bg-accent px-5 py-3 text-sm font-semibold text-on-accent transition-opacity hover:opacity-90"
-    >
-      {t('home.seeWork')}
-    </a>
-    <a
-      href={route('contact', locale)}
-      class="border border-line px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-line-strong"
-    >
-      {t('home.talk')}
-    </a>
-    <a
-      href={AUTHOR.cv}
-      download
-      class="border border-line px-5 py-3 text-sm font-medium text-ink-2 transition-colors hover:text-ink"
-    >
-      {t('home.cv')}
-    </a>
+      <div class="mt-9 flex flex-wrap gap-2.5">
+        <a
+          href={route('work', locale)}
+          class="bg-accent px-5 py-3 text-sm font-semibold text-on-accent transition-opacity hover:opacity-90"
+        >
+          {t('home.seeWork')}
+        </a>
+        <a
+          href={route('contact', locale)}
+          class="border border-line px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-line-strong"
+        >
+          {t('home.talk')}
+        </a>
+        <a
+          href={AUTHOR.cv}
+          download
+          class="border border-line px-5 py-3 text-sm font-medium text-ink-2 transition-colors hover:text-ink"
+        >
+          {t('home.cv')}
+        </a>
+      </div>
+    </div>
+
+    <!--
+      The portrait is second in the source order, so on a phone it sits under
+      the call to action instead of pushing the headline off the first screen.
+    -->
+    <figure class="max-w-[17rem] lg:max-w-none">
+      <div class="border border-line p-2">
+        <Image
+          src={portrait}
+          alt={t('portrait.alt')}
+          widths={[272, 440, 880]}
+          sizes="(min-width: 1024px) 440px, 272px"
+          loading="eager"
+          fetchpriority="high"
+          class="w-full"
+        />
+      </div>
+      <figcaption
+        class="mt-3 flex flex-wrap justify-between gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted"
+      >
+        <span>{AUTHOR.name}</span>
+        <span>{AUTHOR.location} · {AUTHOR.timezone}</span>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
