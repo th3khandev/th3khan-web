@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
+import { POST_CATEGORIES, PROJECT_CATEGORIES } from './lib/categories.js'
 
 /**
  * `translationKey` is what pairs the Spanish version with the English one.
@@ -27,6 +28,7 @@ const blog = defineCollection({
     ...translatable,
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
+    category: z.enum(POST_CATEGORIES),
     tags: z.array(z.string()).default([]),
     cover,
     /** External canonical URL when the article is syndicated elsewhere. */
@@ -44,6 +46,10 @@ const projects = defineCollection({
     decision: z.string(),
     result: z.string(),
     year: z.number().int().min(2018),
+    category: z.enum(PROJECT_CATEGORIES),
+    /** Meta bar on the case page. What he did, and what can be shown of it. */
+    role: z.string().optional(),
+    status: z.string().optional(),
     stack: z.array(z.string()).default([]),
     repo: z.url().optional(),
     article: z.string().optional(),
