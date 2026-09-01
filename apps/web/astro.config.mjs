@@ -16,7 +16,7 @@ export default defineConfig({
     defaultLocale: DEFAULT_LOCALE,
     locales: [...LOCALES],
     routing: {
-      // Spanish lives at the root (th3khan.com/) and English under /en/.
+      // Spanish lives at the root (th3khan.dev/) and English under /en/.
       // Avoids a redirect hop on the URL people type and that LinkedIn links to.
       prefixDefaultLocale: false,
     },

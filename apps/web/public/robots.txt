@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://th3khan.com/sitemap-index.xml
+Sitemap: https://th3khan.dev/sitemap-index.xml
