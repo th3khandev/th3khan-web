@@ -4,6 +4,7 @@ import PortfolioDetail from '../../../components/PortfolioDetail.astro'
 import { route } from '../../../i18n/routes.js'
 import BaseLayout from '../../../layouts/BaseLayout.astro'
 import { byLocale, findTranslation, slugFromId } from '../../../lib/content.js'
+import { socialCard } from '../../../lib/social-card.js'
 
 export async function getStaticPaths() {
   const all = await getCollection('projects')
@@ -26,12 +27,17 @@ export async function getStaticPaths() {
 }
 
 const { project, index, alternatePath } = Astro.props
+
+// A shared case link should preview the case, not the site's default card.
+const image = await socialCard(project.data.cover)
 ---
 
 <BaseLayout
   title={project.data.title}
   description={project.data.description}
   alternatePath={alternatePath}
+  ogType="article"
+  image={image}
 >
   <PortfolioDetail project={project} locale="en" index={index} />
 </BaseLayout>
