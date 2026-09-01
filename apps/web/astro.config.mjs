@@ -77,6 +77,19 @@ export default defineConfig({
         "form-action 'self' mailto:",
         "object-src 'none'",
       ],
+      /**
+       * `script-src` is Astro's to write: it appends a hash per inline script,
+       * which is why it refuses the directive in the list above. Resources
+       * declared here are merged with those hashes.
+       *
+       * Cloudflare Web Analytics is added deliberately and for this host only,
+       * which is what hardening.md asks when an external origin is genuinely
+       * needed. It is cookieless, and its beacon posts back to /cdn-cgi/rum on
+       * our own origin, so `connect-src` stays `'self'`.
+       */
+      scriptDirective: {
+        resources: ["'self'", 'https://static.cloudflareinsights.com'],
+      },
     },
   },
 
