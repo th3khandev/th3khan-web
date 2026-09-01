@@ -52,6 +52,34 @@ export default defineConfig({
     },
   ],
 
+  /**
+   * `hardening.md` asks for an explicit allow-list, never a `*` to silence an
+   * error. Astro hashes the inline scripts it emits — the pre-paint theme
+   * script and the JSON-LD block — so `script-src` needs no `unsafe-inline`.
+   *
+   * `frame-ancestors` cannot be expressed in the meta tag Astro writes, so it
+   * lives with the rest of the header-only rules in `public/_headers`.
+   *
+   * The build warns that Shiki colours tokens with inline styles, which this
+   * policy blocks. Nothing published today has a fenced code block, so nothing
+   * is broken — but the blog articles do. Re-enabling BLOG_ENABLED means
+   * checking a code block renders before shipping it.
+   */
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "font-src 'self'",
+        "connect-src 'self'",
+        "base-uri 'self'",
+        // The contact form falls back to a mailto action without JavaScript.
+        "form-action 'self' mailto:",
+        "object-src 'none'",
+      ],
+    },
+  },
+
   markdown: {
     rehypePlugins: [rehypeScrollableTables],
     shikiConfig: {

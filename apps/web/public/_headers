@@ -1,0 +1,13 @@
+# Cloudflare Pages reads this file from the build output.
+# `script-src` and `style-src` are not here: Astro emits them as a meta tag with
+# per-build hashes, which is stricter than anything that can be written by hand.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+
+# Hashed filenames are immutable by construction.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
