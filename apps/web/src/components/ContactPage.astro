@@ -22,9 +22,9 @@ const field =
 const label = 'font-mono text-[10px] uppercase tracking-[0.14em] text-muted'
 
 const direct = [
-  { label: AUTHOR.email, href: `mailto:${AUTHOR.email}` },
-  { label: 'linkedin.com/in/th3khandev', href: AUTHOR.linkedin },
-  { label: 'github.com/th3khandev', href: AUTHOR.github },
+  { label: AUTHOR.email, href: `mailto:${AUTHOR.email}`, external: false },
+  { label: 'linkedin.com/in/th3khandev', href: AUTHOR.linkedin, external: true },
+  { label: 'github.com/th3khandev', href: AUTHOR.github, external: true },
 ]
 ---
 
@@ -129,9 +129,11 @@ const direct = [
               <a
                 href={item.href}
                 rel="noopener"
+                target={item.external ? '_blank' : undefined}
                 class="text-ink transition-colors hover:text-accent-ink"
               >
                 {item.label}
+                {item.external && <span class="sr-only">{t('a11y.newTab')}</span>}
               </a>
             ))
           }

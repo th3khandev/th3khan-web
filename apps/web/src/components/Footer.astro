@@ -21,12 +21,14 @@ const rss = locale === DEFAULT_LOCALE ? '/rss.xml' : `/${locale}/rss.xml`
 
 // Only three networks, and all three are kept alive. An abandoned profile
 // linked from the site costs more than it adds.
+// `external` decides the new tab: a link that leaves the site opens beside it,
+// our own feed does not.
 const social = [
-  { label: 'GitHub', href: AUTHOR.github },
-  { label: 'LinkedIn', href: AUTHOR.linkedin },
+  { label: 'GitHub', href: AUTHOR.github, external: true },
+  { label: 'LinkedIn', href: AUTHOR.linkedin, external: true },
   // The feed only exists while the blog is live: linking a 404 is worse than
   // not offering a feed at all.
-  ...(BLOG_ENABLED ? [{ label: t('footer.feed'), href: rss }] : []),
+  ...(BLOG_ENABLED ? [{ label: t('footer.feed'), href: rss, external: false }] : []),
 ]
 ---
 
@@ -67,9 +69,15 @@ const social = [
         </nav>
         <div class="flex flex-col gap-2 text-sm">
           {
-            social.map(({ label, href }) => (
-              <a href={href} class="text-ink-2 transition-colors hover:text-ink">
+            social.map(({ label, href, external }) => (
+              <a
+                href={href}
+                rel={external ? 'noopener' : undefined}
+                target={external ? '_blank' : undefined}
+                class="text-ink-2 transition-colors hover:text-ink"
+              >
                 {label}
+                {external && <span class="sr-only">{t('a11y.newTab')}</span>}
               </a>
             ))
           }

@@ -19,6 +19,7 @@ export const ui = {
     'theme.dark': 'Tema oscuro',
     'lang.label': 'Idioma',
     'a11y.skip': 'Saltar al contenido',
+    'a11y.newTab': '(se abre en una pestaña nueva)',
 
     'home.seePortfolio': 'Ver el portafolio',
     'home.talk': 'Hablemos',
@@ -140,6 +141,7 @@ export const ui = {
     'theme.dark': 'Dark theme',
     'lang.label': 'Language',
     'a11y.skip': 'Skip to content',
+    'a11y.newTab': '(opens in a new tab)',
 
     'home.seePortfolio': 'See the portfolio',
     'home.talk': "Let's talk",
