@@ -1,4 +1,4 @@
-import { DEFAULT_LOCALE, isLocale, type Locale } from '../consts.js'
+import { DEFAULT_LOCALE, isLocale, type Locale, YEARS_EXPERIENCE } from '../consts.js'
 
 /**
  * UI strings. Every visible string goes through here: one left loose in a
@@ -36,7 +36,7 @@ export const ui = {
     'filter.label': 'Filtrar',
     'filter.all': 'Todo',
 
-    'portfolio.title': 'Ocho años de sistemas en producción.',
+    'portfolio.title': `${YEARS_EXPERIENCE} años de sistemas en producción.`,
     'portfolio.intro':
       'Buena parte del trabajo es de clientes y no puedo enseñar código ni nombres. Lo que sigue está descrito por su arquitectura y su resultado; lo publicable lleva enlace al repositorio.',
     'portfolio.cat.ai': 'Agentes e IA',
@@ -157,7 +157,7 @@ export const ui = {
     'filter.label': 'Filter',
     'filter.all': 'All',
 
-    'portfolio.title': 'Eight years of systems in production.',
+    'portfolio.title': `${YEARS_EXPERIENCE} years of systems in production.`,
     'portfolio.intro':
       'Much of this is client work, so I cannot show code or names. What follows is described by its architecture and its outcome; whatever can be published links to the repository.',
     'portfolio.cat.ai': 'Agents & AI',
