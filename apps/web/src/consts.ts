@@ -6,6 +6,15 @@
 
 export const SITE_URL = 'https://th3khan.dev'
 
+/**
+ * The blog ships dark. The content collection, the components and the route
+ * files all stay in place: turning this back on is this line plus renaming
+ * `src/pages/_blog` and `src/pages/_rss.xml.ts` back without the underscore.
+ * Astro does not route anything under an underscore, which is what actually
+ * keeps the articles off the sitemap and out of the build.
+ */
+export const BLOG_ENABLED = false
+
 export const LOCALES = ['es', 'en'] as const
 export type Locale = (typeof LOCALES)[number]
 

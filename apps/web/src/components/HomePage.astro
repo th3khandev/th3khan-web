@@ -6,7 +6,7 @@ import PostRow from '../components/PostRow.astro'
 import ProjectCard from '../components/ProjectCard.astro'
 import SectionHead from '../components/SectionHead.astro'
 import StatBar from '../components/StatBar.astro'
-import { AUTHOR, type Locale } from '../consts.js'
+import { AUTHOR, BLOG_ENABLED, type Locale } from '../consts.js'
 import { HOME } from '../data/home.js'
 import { route } from '../i18n/routes.js'
 import { useTranslations } from '../i18n/ui.js'
@@ -35,7 +35,9 @@ const caseColumns =
       ? 'sm:grid-cols-2'
       : 'sm:max-w-md'
 
-const posts = byNewest(byLocale(await getCollection('blog'), locale)).slice(0, 3)
+const posts = BLOG_ENABLED
+  ? byNewest(byLocale(await getCollection('blog'), locale)).slice(0, 3)
+  : []
 ---
 
 <!-- Hero -->
@@ -135,7 +137,8 @@ const posts = byNewest(byLocale(await getCollection('blog'), locale)).slice(0, 3
   }
 </section>
 
-<!-- Latest posts -->
+<!-- Latest posts. Hidden while the blog ships dark (BLOG_ENABLED). -->
+{ BLOG_ENABLED && (
 <section class="mx-auto max-w-6xl px-6 pt-16">
   <SectionHead
     title={t('home.latestPosts')}
@@ -154,6 +157,7 @@ const posts = byNewest(byLocale(await getCollection('blog'), locale)).slice(0, 3
     )
   }
 </section>
+) }
 
 <!-- Stack -->
 <section class="mx-auto max-w-6xl px-6 pt-16">

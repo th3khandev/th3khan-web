@@ -1,5 +1,5 @@
 ---
-import { AUTHOR, type Locale } from '../consts.js'
+import { AUTHOR, BLOG_ENABLED, type Locale } from '../consts.js'
 import { type RouteKey, route } from '../i18n/routes.js'
 import { useTranslations } from '../i18n/ui.js'
 import LangSwitch from './LangSwitch.astro'
@@ -15,7 +15,7 @@ const t = useTranslations(locale)
 
 const links: { key: RouteKey; label: string }[] = [
   { key: 'portfolio', label: t('nav.portfolio') },
-  { key: 'blog', label: t('nav.blog') },
+  ...(BLOG_ENABLED ? [{ key: 'blog' as const, label: t('nav.blog') }] : []),
   { key: 'profile', label: t('nav.profile') },
   { key: 'contact', label: t('nav.contact') },
 ]

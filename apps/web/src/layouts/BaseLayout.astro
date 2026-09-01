@@ -1,6 +1,6 @@
 ---
 import { Font } from 'astro:assets'
-import { AUTHOR, DEFAULT_LOCALE, HTML_LANG, type Locale, SITE } from '../consts.js'
+import { AUTHOR, BLOG_ENABLED, DEFAULT_LOCALE, HTML_LANG, type Locale, SITE } from '../consts.js'
 import Footer from '../components/Footer.astro'
 import Header from '../components/Header.astro'
 import { getLocaleFromUrl, otherLocale, useTranslations } from '../i18n/ui.js'
@@ -87,12 +87,16 @@ const personJsonLd = {
     }
     {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
 
-    <link
-      rel="alternate"
-      type="application/rss+xml"
-      title={SITE[locale].title}
-      href={new URL(rssPath, Astro.site).href}
-    />
+    {
+      BLOG_ENABLED && (
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title={SITE[locale].title}
+          href={new URL(rssPath, Astro.site).href}
+        />
+      )
+    }
 
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={pageTitle} />
