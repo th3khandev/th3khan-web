@@ -16,7 +16,13 @@ interface Props {
 const { project, locale, index } = Astro.props
 const { data } = project
 const t = useTranslations(locale)
-const { Content } = await render(project)
+const { Content, headings } = await render(project)
+
+/**
+ * The body is the only part of a case long enough to lose the reader, so the
+ * index lists its top-level sections and nothing deeper.
+ */
+const sections = headings.filter((heading) => heading.depth === 2)
 
 interface MetaCell {
   label: string
@@ -25,8 +31,8 @@ interface MetaCell {
   accent?: boolean
 }
 
-// Only the cells with a value: an empty "Role —" column says nothing and
-// costs a quarter of the bar.
+// Only the cells with a value: an empty "Role —" row says nothing and costs a
+// line of the rail.
 const meta: MetaCell[] = [
   data.role ? { label: t('portfolio.role'), value: data.role } : null,
   { label: t('portfolio.year'), value: String(data.year) },
@@ -78,90 +84,130 @@ const meta: MetaCell[] = [
   }
 
   <!--
-    The gutter lives on the wrapper, not on the grid: padding a `gap-px` grid
-    whose background is the rule colour leaves that colour showing in the pad.
+    Two columns from here down. The rail carries what stays true for the whole
+    case — the meta, the section index, the links — so it holds content for the
+    full height of the body instead of leaving a column of empty ground.
+    The rail comes first in the source: on a phone the metadata belongs above
+    the narrative, and on desktop the grid puts it back on the right.
   -->
-  <div class="mx-auto mt-10 max-w-6xl px-6">
-  <dl
-    class="grid grid-cols-2 gap-px border-y border-line bg-line sm:grid-cols-4"
-  >
-    {
-      meta.map((cell) => (
-        <div class="bg-ground px-6 py-5">
-          <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-            {cell.label}
-          </dt>
-          <dd
-            class:list={[
-              'mt-2 text-sm',
-              cell.accent ? 'text-accent-ink' : 'text-ink',
-            ]}
-          >
-            {cell.value}
-          </dd>
-        </div>
-      ))
-    }
-  </dl>
-  </div>
-
-  <div class="mx-auto grid max-w-6xl gap-10 px-6 pt-12 lg:grid-cols-2 lg:gap-14">
-    <section>
-      <h2 class="text-xl font-semibold tracking-[-0.02em]">{t('portfolio.problem')}</h2>
-      <p class="mt-3.5 text-base leading-[1.65] text-ink-2">{data.problem}</p>
-    </section>
-    <section>
-      <h2 class="text-xl font-semibold tracking-[-0.02em]">{t('portfolio.decision')}</h2>
-      <p class="mt-3.5 text-base leading-[1.65] text-ink-2">{data.decision}</p>
-    </section>
-  </div>
-
-  <div class="mx-auto max-w-6xl px-6 pt-11">
-    <div class="border border-l-[3px] border-line border-l-accent bg-surface px-7 py-7 sm:px-9">
-      <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-        {t('portfolio.result')}
-      </p>
-      <p
-        class="mt-3 max-w-[34ch] text-xl font-semibold leading-[1.25] tracking-[-0.025em] text-balance text-ink sm:text-2xl"
-      >
-        {data.result}
-      </p>
-    </div>
-  </div>
-
   <div
-    class="mx-auto grid max-w-6xl gap-10 px-6 pt-12 lg:grid-cols-[minmax(0,68ch)_1fr] lg:gap-14"
+    class="mx-auto mt-12 grid max-w-6xl gap-10 px-6 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-14"
   >
-    <div class="prose">
-      <Content />
-    </div>
+    <aside
+      class="flex flex-col gap-6 lg:col-start-2 lg:row-start-1 lg:sticky lg:top-20 lg:self-start lg:gap-8"
+    >
+      <!--
+        Two shapes for one list. Stacking four labelled values costs a third of a
+        phone screen, so below `lg` this is the banded row the page used to have:
+        cells over a `bg-line` grid, two up on a phone and four across from `sm`.
+        From `lg` it becomes the vertical rail and the rules give way to spacing.
+      -->
+      <dl
+        class="grid grid-cols-2 gap-px border-y border-line bg-line sm:grid-cols-4 lg:grid-cols-1 lg:gap-4 lg:border-y-0 lg:border-t lg:bg-transparent lg:pt-5"
+      >
+        {
+          meta.map((cell) => (
+            <div class="bg-ground px-4 py-4 lg:bg-transparent lg:p-0">
+              <dt class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                {cell.label}
+              </dt>
+              <dd class:list={['mt-1.5 text-sm', cell.accent ? 'text-accent-ink' : 'text-ink']}>
+                {cell.value}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
 
-    {
-      (data.repo || data.article) && (
-        <aside class="flex flex-col items-start gap-3 lg:pt-1.5">
-          {data.repo && (
-            <a
-              href={data.repo}
-              rel="noopener"
-              class="inline-flex w-full items-center gap-2.5 border border-line px-5 py-3 font-mono text-xs text-ink transition-colors hover:border-line-strong sm:w-auto"
-            >
-            {/* GitHub mark (octicon), inherits the text colour in both themes. */}
-            <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
-              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
-            </svg>
-            {t('portfolio.repo')}
-            </a>
-          )}
-          {data.article && (
-            <a
-              href={`${route('blog', locale)}${data.article}/`}
-              class="w-full border border-line px-5 py-3 font-mono text-xs text-ink transition-colors hover:border-line-strong sm:w-auto"
-            >
-              {t('portfolio.article')}
-            </a>
-          )}
-        </aside>
-      )
-    }
+      {
+        sections.length > 0 && (
+          <nav class="border-t border-line pt-5 lg:pt-5" aria-label={t('portfolio.onThisPage')}>
+            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+              {t('portfolio.onThisPage')}
+            </p>
+            <ul class="mt-3 flex flex-col gap-2.5">
+              {sections.map((section) => (
+                <li>
+                  <a
+                    href={`#${section.slug}`}
+                    class="text-sm leading-snug text-ink-2 transition-colors hover:text-accent-ink"
+                  >
+                    {section.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+
+      {
+        (data.repo || data.article) && (
+          <div class="flex flex-col gap-3 border-t border-line pt-5">
+            {data.repo && (
+              <a
+                href={data.repo}
+                rel="noopener"
+                target="_blank"
+                class="inline-flex items-center gap-2.5 border border-line px-4 py-3 font-mono text-xs text-ink transition-colors hover:border-line-strong"
+              >
+                {/* GitHub mark (octicon), inherits the text colour in both themes. */}
+                <svg
+                  viewBox="0 0 16 16"
+                  width="16"
+                  height="16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  class="shrink-0"
+                >
+                  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+                </svg>
+                {t('portfolio.repo')}
+                <span class="sr-only">{t('a11y.newTab')}</span>
+              </a>
+            )}
+            {data.article && (
+              <a
+                href={`${route('blog', locale)}${data.article}/`}
+                class="border border-line px-4 py-3 font-mono text-xs text-ink transition-colors hover:border-line-strong"
+              >
+                {t('portfolio.article')}
+              </a>
+            )}
+          </div>
+        )
+      }
+    </aside>
+
+    <div class="lg:col-start-1 lg:row-start-1">
+      <div class="grid gap-8 sm:grid-cols-2 sm:gap-10">
+        <section>
+          <h2 class="text-xl font-semibold tracking-[-0.02em]">{t('portfolio.problem')}</h2>
+          <p class="mt-3.5 text-base leading-[1.65] text-ink-2">{data.problem}</p>
+        </section>
+        <section>
+          <h2 class="text-xl font-semibold tracking-[-0.02em]">{t('portfolio.decision')}</h2>
+          <p class="mt-3.5 text-base leading-[1.65] text-ink-2">{data.decision}</p>
+        </section>
+      </div>
+
+      <div
+        class="mt-11 border border-l-[3px] border-line border-l-accent bg-surface px-7 py-7 sm:px-9"
+      >
+        <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+          {t('portfolio.result')}
+        </p>
+        <p
+          class="mt-3 max-w-[34ch] text-xl font-semibold leading-[1.25] tracking-[-0.025em] text-balance text-ink sm:text-2xl"
+        >
+          {data.result}
+        </p>
+      </div>
+
+      <!-- scroll-mt keeps an anchored heading clear of the sticky header. -->
+      <div class="prose mt-12 [&_h2]:scroll-mt-24">
+        <Content />
+      </div>
+    </div>
   </div>
 </article>

@@ -56,6 +56,7 @@ export const ui = {
     'portfolio.repo': 'Ver el repositorio →',
     'portfolio.article': 'Leer el artículo →',
     'portfolio.next': 'Siguiente caso',
+    'portfolio.onThisPage': 'En esta página',
 
     'blog.title': 'Notas de lo que construyo y lo que se rompe.',
     'blog.intro':
@@ -178,6 +179,7 @@ export const ui = {
     'portfolio.repo': 'View the repository →',
     'portfolio.article': 'Read the article →',
     'portfolio.next': 'Next case',
+    'portfolio.onThisPage': 'On this page',
 
     'blog.title': 'Notes on what I build and what breaks.',
     'blog.intro':
