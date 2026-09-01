@@ -36,8 +36,9 @@ export const AUTHOR = {
  * Year of the first professional role. The experience figure shown on the
  * home page and the profile is derived from it, so it changes in one place.
  *
- * TODO(anthony): verify. LinkedIn starts in March 2019; the design drafts
- * claimed eight years. Raise it if there is earlier unlisted experience.
+ * Verified 2026-09-01 against the mail archive: correspondence from the
+ * dacomdesign account runs from September 2017. LinkedIn only starts in 2019
+ * because the earlier role was never listed there.
  */
 export const CAREER_START_YEAR = 2017
 
