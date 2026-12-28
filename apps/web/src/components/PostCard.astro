@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+import type { Locale } from '../consts.js'
+import { route } from '../i18n/routes.js'
+import { useTranslations } from '../i18n/ui.js'
+import { slugFromId } from '../lib/content.js'
+import { formatDate } from '../lib/dates.js'
+import { readingTime } from '../lib/reading-time.js'
+
+interface Props {
+  post: CollectionEntry<'blog'>
+  locale: Locale
+  heading?: 'h2' | 'h3'
+}
+
+const { post, locale, heading: Heading = 'h3' } = Astro.props
+const { data } = post
+const t = useTranslations(locale)
+const href = `${route('blog', locale)}${slugFromId(post.id)}/`
+
+const dateLabel = formatDate(data.pubDate, locale, {
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+})
+const minutes = readingTime(post.body)
+---
+
+<a
+  href={href}
+  data-category={data.category}
+  class="group flex flex-col bg-surface transition-colors hover:bg-surface-2"
+>
+  {
+    data.cover && (
+      <div class="overflow-hidden border-b border-line">
+        <Image
+          src={data.cover.src}
+          alt=""
+          widths={[400, 800]}
+          sizes="(min-width: 640px) 380px, 100vw"
+          loading="lazy"
+          class="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      </div>
+    )
+  }
+
+  <div class="flex flex-1 flex-col gap-3 p-6">
+    <div
+      class="flex justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted"
+    >
+      <time datetime={data.pubDate.toISOString()}>{dateLabel}</time>
+      <span>{minutes} {t('blog.readingTime')}</span>
+    </div>
+
+    <Heading
+      class="text-lg font-semibold leading-snug tracking-tight text-balance transition-colors group-hover:text-accent-ink"
+    >
+      {data.title}
+    </Heading>
+
+    <p class="text-sm leading-relaxed text-ink-2">{data.description}</p>
+
+    {
+      data.tags.length > 0 && (
+        <ul class="mt-auto flex flex-wrap gap-1.5 pt-2 font-mono text-[10px] text-ink-2">
+          {data.tags.slice(0, 3).map((tag) => (
+            <li class="border border-line px-1.5 py-0.5">{tag}</li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</a>

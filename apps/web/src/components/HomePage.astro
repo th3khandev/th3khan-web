@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets'
 import { getCollection } from 'astro:content'
 import portrait from '../assets/anthony-garcia.png'
-import PostRow from '../components/PostRow.astro'
+import PostCard from '../components/PostCard.astro'
 import ProjectCard from '../components/ProjectCard.astro'
 import SectionHead from '../components/SectionHead.astro'
 import StatBar from '../components/StatBar.astro'
@@ -38,6 +38,13 @@ const caseColumns =
 const posts = BLOG_ENABLED
   ? byNewest(byLocale(await getCollection('blog'), locale)).slice(0, 3)
   : []
+
+const postColumns =
+  posts.length >= 3
+    ? 'sm:grid-cols-3'
+    : posts.length === 2
+      ? 'sm:grid-cols-2'
+      : 'sm:max-w-md'
 ---
 
 <!-- Hero -->
@@ -147,9 +154,9 @@ const posts = BLOG_ENABLED
   />
   {
     posts.length > 0 ? (
-      <div>
+      <div class:list={['mt-6 grid gap-px border border-line bg-line', postColumns]}>
         {posts.map((post) => (
-          <PostRow post={post} locale={locale} />
+          <PostCard post={post} locale={locale} />
         ))}
       </div>
     ) : (
