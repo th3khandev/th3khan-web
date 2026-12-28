@@ -6,6 +6,7 @@ pubDate: 2026-08-14
 category: agents
 tags: ["agents", "architecture", "gates"]
 featured: true
+draft: true
 ---
 
 For months the rule lived where it almost always lives: in the system prompt. "Do not send a task if required information is missing." The agent obeyed almost every time, and that *almost* is the entire problem.

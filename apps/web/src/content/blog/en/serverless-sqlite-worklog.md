@@ -5,6 +5,7 @@ description: "Work that does not fit in a ticket never gets recorded, and someth
 pubDate: 2026-07-07
 category: architecture
 tags: ["sqlite", "node", "tooling"]
+draft: true
 ---
 
 The task manager only knows about work that has a ticket. Reviews, meetings, the half-hour support call, helping a colleague: none of it exists as far as the system is concerned, and by the end of the week the hours report does not match the day you actually had.

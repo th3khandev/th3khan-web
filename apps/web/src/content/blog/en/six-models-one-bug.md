@@ -5,6 +5,7 @@ description: "My own data on real code. The full table, every model's diff and t
 pubDate: 2026-08-02
 category: cost
 tags: ["benchmark", "cost", "models"]
+draft: true
 ---
 
 Public benchmarks measure what is easy to measure. None of them answer the question that actually matters when you pick a model for a team: **what it costs to fix one concrete bug in code that already exists, and whether the fix holds.**

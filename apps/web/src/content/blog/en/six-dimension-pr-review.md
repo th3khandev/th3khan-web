@@ -5,6 +5,7 @@ description: "Why one comment and not twelve, and why each dimension is its own 
 pubDate: 2026-06-23
 category: team
 tags: ["review", "ci", "team"]
+draft: true
 ---
 
 The first version left twelve comments per pull request. Technically correct, nearly all of them. The team stopped reading them within two weeks, which is exactly what happens when a tool talks more than the people do.

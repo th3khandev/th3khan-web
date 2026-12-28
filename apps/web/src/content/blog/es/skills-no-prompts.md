@@ -5,6 +5,7 @@ description: "El problema no es que la IA funcione, es que funcione igual para t
 pubDate: 2026-06-09
 category: team
 tags: ["equipo", "skills", "proceso"]
+draft: true
 ---
 
 Cuando cada uno escribe su propio prompt, cada uno obtiene su propio resultado. Ocho desarrolladores con ocho maneras de pedir lo mismo producen ocho estilos distintos de código, y la revisión pasa a discutir gustos en vez de errores.

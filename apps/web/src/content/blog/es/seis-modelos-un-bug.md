@@ -5,6 +5,7 @@ description: "Datos propios sobre código real. La tabla completa, el diff de ca
 pubDate: 2026-08-02
 category: cost
 tags: ["benchmark", "coste", "modelos"]
+draft: true
 ---
 
 Los benchmarks públicos miden lo que es fácil de medir. Ninguno responde la pregunta que de verdad importa cuando eliges modelo para un equipo: **cuánto cuesta arreglar un fallo concreto en un código que ya existe, y si el arreglo sirve.**

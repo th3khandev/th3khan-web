@@ -5,6 +5,7 @@ description: "Por qué un solo comentario y no doce, y por qué cada dimensión 
 pubDate: 2026-06-23
 category: team
 tags: ["revisión", "ci", "equipo"]
+draft: true
 ---
 
 La primera versión dejaba doce comentarios por pull request. Técnicamente correctos casi todos. El equipo dejó de leerlos en dos semanas, que es exactamente lo que pasa cuando una herramienta habla más que las personas.

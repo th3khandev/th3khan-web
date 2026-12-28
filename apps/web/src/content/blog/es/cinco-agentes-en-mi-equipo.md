@@ -5,6 +5,7 @@ description: "Diagrama de la flota, coste mensual real del servidor y tres fallo
 pubDate: 2026-07-21
 category: agents
 tags: ["agentes", "operación", "infraestructura"]
+draft: true
 ---
 
 Tener un asistente para todo el equipo no funcionó. Nadie sabía qué pedirle, nadie confiaba en lo que respondía y el coste llegaba en una factura sola, sin dueño.

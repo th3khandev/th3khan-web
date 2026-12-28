@@ -6,6 +6,7 @@ pubDate: 2026-08-14
 category: agents
 tags: ["agentes", "arquitectura", "gates"]
 featured: true
+draft: true
 ---
 
 Durante meses la regla vivió donde vive casi siempre: en el prompt del sistema. «No envíes una tarea si falta información obligatoria.» El agente obedecía casi todas las veces, y ese *casi* es el problema entero.

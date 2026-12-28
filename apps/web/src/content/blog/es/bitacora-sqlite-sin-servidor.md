@@ -5,6 +5,7 @@ description: "El trabajo que no cabe en una tarea no se registra, y al reportar 
 pubDate: 2026-07-07
 category: architecture
 tags: ["sqlite", "node", "herramientas"]
+draft: true
 ---
 
 El gestor de tareas solo sabe de lo que tiene ticket. Las revisiones, las reuniones, el soporte de media hora, la ayuda a un compañero: nada de eso existe para el sistema, y al final de la semana el reporte de horas no cuadra con el día que realmente tuviste.
