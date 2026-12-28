@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
 import { render } from 'astro:content'
 import { AUTHOR, type Locale } from '../consts.js'
@@ -85,6 +86,24 @@ const longDate = (date: Date) =>
         )
       }
 
+      {
+        data.cover && (
+          <figure class="mt-8">
+            <div class="border border-line p-2">
+              <Image
+                src={data.cover.src}
+                alt={data.cover.alt}
+                widths={[640, 1024, 1440]}
+                sizes="(min-width: 1024px) 720px, 100vw"
+                loading="eager"
+                fetchpriority="high"
+                class="w-full"
+              />
+            </div>
+          </figure>
+        )
+      }
+
       <div class="prose mt-8 border-t border-line pt-8">
         <Content />
       </div>
@@ -145,7 +164,8 @@ const longDate = (date: Date) =>
                   <li>
                     <a
                       href={`#${heading.slug}`}
-                      class="text-ink-2 transition-colors hover:text-accent-ink"
+                      data-toc-link={heading.slug}
+                      class="block text-ink-2 transition-colors hover:text-accent-ink data-[active]:font-medium data-[active]:text-accent-ink"
                     >
                       {heading.text}
                     </a>
@@ -203,5 +223,65 @@ const longDate = (date: Date) =>
         button.textContent = idle
       }, 2000)
     })
+  }
+
+  const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'))
+  if (tocLinks.length > 0) {
+    const items = tocLinks
+      .map((link) => {
+        const slug = link.dataset.tocLink
+        const heading = slug ? document.getElementById(slug) : null
+        return slug && heading ? { link, heading, slug } : null
+      })
+      .filter((item): item is NonNullable<typeof item> => item !== null)
+
+    if (items.length > 0) {
+      const OFFSET = 128
+      let currentSlug: string | null = null
+      let frame = 0
+
+      const setActive = (slug: string | null) => {
+        if (slug === currentSlug) return
+        currentSlug = slug
+        for (const item of items) {
+          if (item.slug === slug) {
+            item.link.setAttribute('data-active', '')
+            item.link.setAttribute('aria-current', 'location')
+          } else {
+            item.link.removeAttribute('data-active')
+            item.link.removeAttribute('aria-current')
+          }
+        }
+      }
+
+      const update = () => {
+        frame = 0
+        const atBottom =
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+        if (atBottom) {
+          setActive(items[items.length - 1]?.slug ?? null)
+          return
+        }
+
+        let active: string | null = null
+        for (const item of items) {
+          if (item.heading.getBoundingClientRect().top <= OFFSET) {
+            active = item.slug
+          } else {
+            break
+          }
+        }
+        setActive(active)
+      }
+
+      const schedule = () => {
+        if (!frame) frame = requestAnimationFrame(update)
+      }
+
+      window.addEventListener('scroll', schedule, { passive: true })
+      window.addEventListener('resize', schedule, { passive: true })
+      window.addEventListener('hashchange', schedule)
+      update()
+    }
   }
 </script>

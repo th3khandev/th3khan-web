@@ -13,7 +13,7 @@ export const SITE_URL = 'https://th3khan.dev'
  * Astro does not route anything under an underscore, which is what actually
  * keeps the articles off the sitemap and out of the build.
  */
-export const BLOG_ENABLED = false
+export const BLOG_ENABLED = true
 
 export const LOCALES = ['es', 'en'] as const
 export type Locale = (typeof LOCALES)[number]

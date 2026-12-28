@@ -4,6 +4,7 @@ import ArticleDetail from '../../../components/ArticleDetail.astro'
 import { route } from '../../../i18n/routes.js'
 import BaseLayout from '../../../layouts/BaseLayout.astro'
 import { byLocale, findTranslation, slugFromId } from '../../../lib/content.js'
+import { socialCard } from '../../../lib/social-card.js'
 
 export async function getStaticPaths() {
   const all = await getCollection('blog')
@@ -24,6 +25,7 @@ export async function getStaticPaths() {
 }
 
 const { post, alternatePath } = Astro.props
+const image = await socialCard(post.data.cover)
 ---
 
 <BaseLayout
@@ -32,6 +34,7 @@ const { post, alternatePath } = Astro.props
   alternatePath={alternatePath}
   canonicalOverride={post.data.canonical}
   ogType="article"
+  image={image}
 >
   <ArticleDetail post={post} locale="en" translationHref={alternatePath} />
 </BaseLayout>
